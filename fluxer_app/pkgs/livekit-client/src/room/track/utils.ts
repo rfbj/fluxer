@@ -175,21 +175,13 @@ export function screenCaptureToDisplayMediaStreamOptions(
 	let videoConstraints: MediaTrackConstraints | boolean = options.video ?? true;
 	if (options.resolution && options.resolution.width > 0 && options.resolution.height > 0) {
 		videoConstraints = typeof videoConstraints === 'boolean' ? {} : videoConstraints;
-		if (isSafari()) {
-			videoConstraints = {
-				...videoConstraints,
-				width: {max: options.resolution.width},
-				height: {max: options.resolution.height},
-				frameRate: options.resolution.frameRate,
-			};
-		} else {
-			videoConstraints = {
-				...videoConstraints,
-				width: {ideal: options.resolution.width},
-				height: {ideal: options.resolution.height},
-				frameRate: options.resolution.frameRate,
-			};
-		}
+		// RFBJ: só a altura, como teto. Pedir width+height força a proporção do preset
+		// (16:9) e 'ideal' faz o navegador ampliar a captura além da resolução nativa.
+		videoConstraints = {
+			...videoConstraints,
+			height: {max: options.resolution.height},
+			frameRate: options.resolution.frameRate,
+		};
 	}
 	let audioConstraints: DisplayMediaStreamOptions['audio'] = options.audio ?? false;
 	if (audioConstraints && (options.restrictOwnAudio === true || options.suppressLocalAudioPlayback === true)) {

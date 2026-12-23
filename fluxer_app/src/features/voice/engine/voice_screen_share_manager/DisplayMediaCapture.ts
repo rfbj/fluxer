@@ -32,8 +32,8 @@ function getDisplayMediaOptions(options?: ScreenShareCaptureOptions): DisplayMed
 		videoConstraints = typeof videoConstraints === 'boolean' ? {} : videoConstraints;
 		videoConstraints = {
 			...videoConstraints,
-			width: {ideal: resolution.width},
-			height: {ideal: resolution.height},
+			// RFBJ: só a altura como teto, para manter a proporção real da fonte.
+			height: {max: resolution.height},
 			frameRate: {ideal: resolution.frameRate, max: resolution.frameRate},
 		};
 	}

@@ -17,6 +17,7 @@ import {type VoiceGridCapacityInfo, VoiceGridLayout} from '@app/features/voice/c
 import type {VoiceGridEntry} from '@app/features/voice/components/VoiceParticipantConsolidation';
 import {VoiceParticipantTile} from '@app/features/voice/components/VoiceParticipantTile';
 import VoiceCallLayout from '@app/features/voice/state/VoiceCallLayout';
+import {useVideoAspectRatio} from '@app/features/voice/hooks/useVideoAspectRatio';
 import {msg} from '@lingui/core/macro';
 import {useLingui} from '@lingui/react/macro';
 import {ParticipantContext, TrackRefContext, type TrackReferenceOrPlaceholder} from '@livekit/components-react';
@@ -116,7 +117,8 @@ export const VoiceCallLayoutContent = observer(function VoiceCallLayoutContent({
 		return {'--voice-focus-members-row-user-height': remFromPx(membersRowHeight)};
 	}, [compact, membersRowHeight]);
 	const membersRowRef = useRef<HTMLDivElement | null>(null);
-	const focusMainAspectRatio = DEFAULT_FOCUS_MAIN_ASPECT_RATIO;
+	const focusMainRef = useRef<HTMLDivElement | null>(null);
+	const focusMainAspectRatio = useVideoAspectRatio(focusMainRef, DEFAULT_FOCUS_MAIN_ASPECT_RATIO);
 	const focusMainStyle = useMemo<FocusMainStyle>(() => {
 		return {
 			'--focus-main-aspect-ratio-value': `${focusMainAspectRatio}`,
@@ -429,6 +431,7 @@ export const VoiceCallLayoutContent = observer(function VoiceCallLayoutContent({
 							>
 								{focusMainTrack && (
 									<div
+										ref={focusMainRef}
 										className={styles.focusLayoutMain}
 										style={focusMainStyle}
 										data-flx="voice.voice-call-layout-content.focus-layout-node.focus-layout-main"

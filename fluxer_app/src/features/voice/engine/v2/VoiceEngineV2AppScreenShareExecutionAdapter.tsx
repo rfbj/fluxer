@@ -1113,8 +1113,9 @@ class VoiceEngineV2AppScreenShareExecutionAdapter extends Store {
 		const mediaStreamTrack = screenShareTrack.mediaStreamTrack;
 		const currentConstraints = mediaStreamTrack.getConstraints();
 		const nextConstraints: MediaTrackConstraints = {...currentConstraints};
-		if (resolution.width > 0) nextConstraints.width = {ideal: resolution.width};
-		if (resolution.height > 0) nextConstraints.height = {ideal: resolution.height};
+		// RFBJ: só a altura como teto, para manter a proporção real da fonte.
+		delete nextConstraints.width;
+		if (resolution.height > 0) nextConstraints.height = {max: resolution.height};
 		if (resolution.frameRate !== undefined) {
 			nextConstraints.frameRate = {ideal: resolution.frameRate, max: resolution.frameRate};
 		}
