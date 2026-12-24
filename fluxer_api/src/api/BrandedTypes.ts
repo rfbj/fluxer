@@ -103,9 +103,7 @@ export function createEntranceSoundID<T extends bigint>(id: T extends BrandedVal
 	return brand<T, 'EntranceSoundID'>(id);
 }
 
-export function createSoundboardSoundID<T extends bigint>(
-	id: T extends BrandedValue ? never : T,
-): SoundboardSoundID {
+export function createSoundboardSoundID<T extends bigint>(id: T extends BrandedValue ? never : T): SoundboardSoundID {
 	return brand<T, 'SoundboardSoundID'>(id);
 }
 

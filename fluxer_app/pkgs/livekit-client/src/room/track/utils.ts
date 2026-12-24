@@ -4,7 +4,7 @@
 import {type TrackInfo, TrackPublishedResponse, TrackSource, type VideoQuality} from '@livekit/protocol';
 import type {AudioProcessorOptions, TrackProcessor, VideoProcessorOptions} from '../../index.ts';
 import {cloneDeep} from '../../utils/cloneDeep.ts';
-import {isSafari, sleep} from '../utils.ts';
+import {sleep} from '../utils.ts';
 import type {
 	AudioCaptureOptions,
 	CreateLocalTracksOptions,

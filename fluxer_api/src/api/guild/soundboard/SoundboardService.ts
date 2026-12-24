@@ -9,8 +9,8 @@ import {
 	type SoundboardSoundID,
 	type UserID,
 } from '@app/api/BrandedTypes';
-import type {ChannelRepository} from '@app/api/channel/ChannelRepository';
 import {Config} from '@app/api/Config';
+import type {ChannelRepository} from '@app/api/channel/ChannelRepository';
 import type {GuildSoundboardSoundRow} from '@app/api/database/types/GuildTypes';
 import type {SoundboardRepository} from '@app/api/guild/soundboard/SoundboardRepository';
 import type {IGatewayService} from '@app/api/infrastructure/IGatewayService';
@@ -303,4 +303,3 @@ export class SoundboardService {
 		return {bytes, extension, durationMs};
 	}
 }
-

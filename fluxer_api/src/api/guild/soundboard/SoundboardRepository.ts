@@ -13,10 +13,15 @@ const FETCH_SOUND_CQL = GuildSoundboardSounds.select({
 	limit: 1,
 });
 
+function compareSoundIds(a: GuildSoundboardSoundRow, b: GuildSoundboardSoundRow): number {
+	if (a.sound_id === b.sound_id) return 0;
+	return a.sound_id < b.sound_id ? -1 : 1;
+}
+
 export class SoundboardRepository {
 	async listSounds(guildId: GuildID): Promise<Array<GuildSoundboardSoundRow>> {
 		const rows = await fetchMany<GuildSoundboardSoundRow>(LIST_SOUNDS_CQL.bind({guild_id: guildId}));
-		return rows.sort((a, b) => (a.sound_id < b.sound_id ? -1 : a.sound_id > b.sound_id ? 1 : 0));
+		return rows.sort(compareSoundIds);
 	}
 
 	async getSound(guildId: GuildID, soundId: SoundboardSoundID): Promise<GuildSoundboardSoundRow | null> {

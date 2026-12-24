@@ -59,6 +59,10 @@ import {handlePresenceUpdate} from '@app/features/presence/events/PresenceUpdate
 import {handleRelationshipAdd} from '@app/features/relationship/events/RelationshipAdd';
 import {handleRelationshipRemove} from '@app/features/relationship/events/RelationshipRemove';
 import {handleRelationshipUpdate} from '@app/features/relationship/events/RelationshipUpdate';
+import {
+	handleGuildSoundboardSoundsUpdate,
+	handleVoiceChannelEffectSend,
+} from '@app/features/soundboard/events/SoundboardEvents';
 import {handleForumUnreads} from '@app/features/threads/events/ForumUnreads';
 import {handleThreadCreate} from '@app/features/threads/events/ThreadCreate';
 import {handleThreadDelete} from '@app/features/threads/events/ThreadDelete';
@@ -193,6 +197,8 @@ export function createHandlerRegistry(): GatewayHandlerRegistry {
 	registry.set('STAGE_VOICE_STATES_SYNC', handleStageVoiceStatesSync as GatewayEventHandler);
 	registry.set('VOICE_JOIN_QUEUED', handleVoiceJoinQueued as GatewayEventHandler);
 	registry.set('ENTRANCE_SOUND_PLAY', handleEntranceSoundPlay as GatewayEventHandler);
+	registry.set('VOICE_CHANNEL_EFFECT_SEND', handleVoiceChannelEffectSend as GatewayEventHandler);
+	registry.set('GUILD_SOUNDBOARD_SOUNDS_UPDATE', handleGuildSoundboardSoundsUpdate as GatewayEventHandler);
 	registry.set('INVITE_CREATE', handleInviteCreate as GatewayEventHandler);
 	registry.set('INVITE_DELETE', handleInviteDelete as GatewayEventHandler);
 	registry.set('RELATIONSHIP_ADD', handleRelationshipAdd as GatewayEventHandler);

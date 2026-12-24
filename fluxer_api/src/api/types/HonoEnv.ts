@@ -26,6 +26,7 @@ import type {GatewayRequestService} from '@app/api/gateway/GatewayRequestService
 import type {NatsGifProvider} from '@app/api/gif/NatsGifProvider';
 import type {GuildDiscoveryService} from '@app/api/guild/services/GuildDiscoveryService';
 import type {GuildService} from '@app/api/guild/services/GuildService';
+import type {SoundboardService} from '@app/api/guild/soundboard/SoundboardService';
 import type {GuildVisitService} from '@app/api/guild/visits/GuildVisitService';
 import type {EntityAssetService} from '@app/api/infrastructure/EntityAssetService';
 import type {ErrorI18nService} from '@app/api/infrastructure/ErrorI18nService';
@@ -58,7 +59,6 @@ import type {SearchService} from '@app/api/search/SearchService';
 import type {StageService} from '@app/api/stage/StageService';
 import type {StripeService} from '@app/api/stripe/StripeService';
 import type {ThemeService} from '@app/api/theme/ThemeService';
-import type {SoundboardService} from '@app/api/guild/soundboard/SoundboardService';
 import type {EntranceSoundPlayService} from '@app/api/user/entrance_sound/EntranceSoundPlayService';
 import type {EntranceSoundService} from '@app/api/user/entrance_sound/EntranceSoundService';
 import type {UserRepository} from '@app/api/user/repositories/UserRepository';

@@ -9,6 +9,7 @@ import {SoundType} from '@app/features/notification/utils/SoundUtils';
 import Permission from '@app/features/permissions/state/Permission';
 import NativePermission from '@app/features/permissions/system/state/NativePermission';
 import {Logger} from '@app/features/platform/utils/AppLogger';
+import {SoundboardButton} from '@app/features/soundboard/components/SoundboardButton';
 import {MenuGroup} from '@app/features/ui/action_menu/MenuGroup';
 import {MenuItem} from '@app/features/ui/action_menu/MenuItem';
 import * as ContextMenuCommands from '@app/features/ui/commands/ContextMenuCommands';
@@ -1027,6 +1028,13 @@ const VoiceControlBarInner = observer(function VoiceControlBarInner() {
 				</StageControlSlot>
 			) : (
 				screenShareControl
+			)}
+			{!stageChannel && (
+				<SoundboardButton
+					className={styles.button}
+					iconClassName={styles.icon}
+					data-flx="voice.voice-control-bar.voice-control-bar-inner.soundboard-button"
+				/>
 			)}
 			{stageChannel && (
 				<StageRoleControls

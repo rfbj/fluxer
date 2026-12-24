@@ -1,0 +1,41 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+// RFBJ fork: strings are pt-BR literals (not lingui) so `lingui compile --strict` does not
+// require translations in every locale for this fork-only feature.
+export const S = {
+	title: 'Painel de efeitos sonoros',
+	button: 'Painel de efeitos sonoros',
+	search: 'Buscar sons',
+	favorites: 'Favoritos',
+	serverSounds: 'Sons do servidor',
+	empty: 'Este servidor ainda não tem sons. Envie em Configurações do servidor → Efeitos sonoros.',
+	noResults: 'Nenhum som encontrado.',
+	loading: 'Carregando sons…',
+	loadError: 'Não foi possível carregar os sons.',
+	notInVoice: 'Entre em um canal de voz para tocar sons.',
+	volume: 'Volume do soundboard',
+	mute: 'Silenciar sons dos outros',
+	favorite: 'Favoritar',
+	unfavorite: 'Remover dos favoritos',
+	cooldown: 'Aguarde um instante para tocar outro som.',
+	playFailed: 'Não foi possível tocar o som.',
+	tabLabel: 'Efeitos sonoros',
+	tabDescription:
+		'Envie sons que qualquer pessoa neste servidor pode tocar nos canais de voz. MP3 ou OGG, até 512 KB e 5,2 segundos.',
+	slots: 'Espaços de sons',
+	upload: 'Enviar som',
+	emoji: 'Emoji',
+	name: 'Nome',
+	uploadedBy: 'Enviado por',
+	soundVolume: 'Volume',
+	edit: 'Editar',
+	save: 'Salvar',
+	cancel: 'Cancelar',
+	delete: 'Excluir',
+	preview: 'Ouvir',
+	deleteTitle: 'Excluir som',
+	deleteConfirm: (name: string) => `Excluir o som “${name}” do servidor?`,
+	fileTooLarge: 'O arquivo passa de 512 KB.',
+	nameInvalid: 'O nome precisa ter de 2 a 32 caracteres.',
+	saveFailed: 'Não foi possível salvar o som.',
+} as const;

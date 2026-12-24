@@ -27,6 +27,10 @@ interface PlayParams {
 	hash: string;
 	url: string;
 	durationMs: number;
+	/** Extra 0..1 multiplier (soundboard: sound volume x soundboard volume). */
+	volume?: number;
+	/** Soundboard plays ignore per-user entrance-sound mute/volume. */
+	ignoreListenerPrefs?: boolean;
 }
 
 class EntranceSoundPlaybackEngine {
@@ -137,8 +141,9 @@ class EntranceSoundPlaybackEngine {
 
 	async play(params: PlayParams): Promise<void> {
 		const {userId, hash, url, durationMs} = params;
+		const ignoreListenerPrefs = params.ignoreListenerPrefs === true;
 		if (VoiceRegionTeleport.shouldSuppressRejoinSounds()) return;
-		if (EntranceSoundListenerPrefs.isMuted(userId)) return;
+		if (!ignoreListenerPrefs && EntranceSoundListenerPrefs.isMuted(userId)) return;
 		if (getEffectiveAudioState().effectiveDeaf) return;
 		if (StreamerMode.shouldDisableSounds) return;
 		if (!Sound.getSoundEnabled()) return;
@@ -147,11 +152,12 @@ class EntranceSoundPlaybackEngine {
 		this.applyOutputDevice(ctx);
 		const buffer = await this.fetchAndDecode(url, hash);
 		if (!buffer) return;
-		const listenerVolumePct = EntranceSoundListenerPrefs.getVolume(userId);
+		const listenerVolumePct = ignoreListenerPrefs ? 100 : EntranceSoundListenerPrefs.getVolume(userId);
+		const extraVolume = Math.max(0, Math.min(1, params.volume ?? 1));
 		const outputVolumePct = VoiceSettings.getOutputVolume();
 		const gainValue = Math.max(
 			0,
-			Math.min(3, (listenerVolumePct / 100) * (outputVolumePct / 100) * this.getMasterVolumeMultiplier()),
+			Math.min(3, (listenerVolumePct / 100) * (outputVolumePct / 100) * this.getMasterVolumeMultiplier() * extraVolume),
 		);
 		try {
 			const source = ctx.createBufferSource();
