@@ -52,9 +52,13 @@ FROM toolchain AS parts
 ARG ONLY=server
 ARG PROFILE
 ARG CARGO_BUILD_JOBS
+# RFBJ fork: versão própria do build (ex. 2026.1220.165918-rfbj.<sha>) para o atualizador do app
+# reconhecer cada deploy do fork como atualização. Vazio mantém a versão da base.
+ARG BUILD_VERSION=""
 
 ENV FLUXER_TOOLCHAIN=/opt/toolchain \
-    PNPM_STORE_DIR=/root/.cache/pnpm-store
+    PNPM_STORE_DIR=/root/.cache/pnpm-store \
+    BUILD_VERSION=${BUILD_VERSION}
 
 COPY --from=base /opt/fluxer/current /dist
 WORKDIR /src
@@ -73,6 +77,17 @@ ARG ONLY=server
 
 COPY --from=parts /dist /opt/fluxer/current
 LABEL app.fluxer.rebuilt="${ONLY}"
+
+# RFBJ fork (RAF-263): app e api vêm da release ativa montada do host em /opt/fluxer/hot
+# (hot/current -> releases/<versão>). Um patch troca o ponteiro e reinicia só o processo
+# afetado (rust ou api) por `fluxerd ctl`; gateway e voz seguem conectados. A cópia da
+# imagem fica em /opt/fluxer/image para semear releases (scripts/hot-patch.sh).
+USER root
+RUN mkdir -p /opt/fluxer/image \
+    && mv /opt/fluxer/current/app /opt/fluxer/current/api /opt/fluxer/image/ \
+    && ln -s /opt/fluxer/hot/current/app /opt/fluxer/current/app \
+    && ln -s /opt/fluxer/hot/current/api /opt/fluxer/current/api
+USER 65532:65532
 
 FROM scratch AS export
 COPY --from=build /out/*.tar.zst /out/SHA256SUMS /
