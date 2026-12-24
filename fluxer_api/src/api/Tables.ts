@@ -194,6 +194,7 @@ import {
 	GUILD_MEMBERSHIP_METADATA_COLUMNS,
 	GUILD_ROLE_COLUMNS,
 	GUILD_STICKER_BY_STICKER_ID_COLUMNS,
+	GUILD_SOUNDBOARD_SOUND_COLUMNS,
 	GUILD_STICKER_COLUMNS,
 	type GuildAuditLogRow,
 	type GuildBanByEmailHashRow,
@@ -206,6 +207,7 @@ import {
 	type GuildMembershipMetadataRow,
 	type GuildRoleRow,
 	type GuildRow,
+	type GuildSoundboardSoundRow,
 	type GuildStickerRow,
 } from '@app/api/database/types/GuildTypes';
 import {GUILD_VISIT_COLUMNS, type GuildVisitRow} from '@app/api/database/types/GuildVisitTypes';
@@ -625,6 +627,11 @@ export const GuildEmojisByEmojiId = defineTable<GuildEmojiRow, 'emoji_id'>({
 	name: 'guild_emojis_by_emoji_id',
 	columns: GUILD_EMOJI_BY_EMOJI_ID_COLUMNS,
 	primaryKey: ['emoji_id'],
+});
+export const GuildSoundboardSounds = defineTable<GuildSoundboardSoundRow, 'guild_id' | 'sound_id'>({
+	name: 'guild_soundboard_sounds',
+	columns: GUILD_SOUNDBOARD_SOUND_COLUMNS,
+	primaryKey: ['guild_id', 'sound_id'],
 });
 export const GuildStickers = defineTable<GuildStickerRow, 'guild_id' | 'sticker_id'>({
 	name: 'guild_stickers',

@@ -156,6 +156,18 @@ export const GuildRateLimitConfigs = {
 		bucket: 'guild:sticker:list::guild_id',
 		config: {limit: 60, windowMs: ms('10 seconds')},
 	} as RouteRateLimitConfig,
+	GUILD_SOUNDBOARD_LIST: {
+		bucket: 'guild:soundboard:list::guild_id',
+		config: {limit: 30, windowMs: ms('10 seconds')},
+	} as RouteRateLimitConfig,
+	GUILD_SOUNDBOARD_CREATE: {
+		bucket: 'guild:soundboard:create::guild_id',
+		config: {limit: 30, windowMs: ms('60 seconds')},
+	} as RouteRateLimitConfig,
+	GUILD_SOUNDBOARD_MODIFY: {
+		bucket: 'guild:soundboard:modify::guild_id',
+		config: {limit: 30, windowMs: ms('30 seconds')},
+	} as RouteRateLimitConfig,
 	GUILD_STICKER_CREATE: {
 		bucket: 'guild:sticker:create::guild_id',
 		config: {limit: 10, windowMs: ms('30 seconds')},

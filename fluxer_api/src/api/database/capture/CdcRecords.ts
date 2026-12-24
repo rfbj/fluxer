@@ -108,6 +108,7 @@ export const CDC_TABLES: ReadonlySet<string> = new Set([
 	'guild_members',
 	'guild_membership_metadata',
 	'guild_roles',
+	'guild_soundboard_sounds',
 	'guild_stickers',
 	'guild_thread_state',
 	'guilds',

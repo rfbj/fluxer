@@ -74,6 +74,7 @@ import {
 	getEmbedService,
 	getEntityAssetService,
 	getEntranceSoundPlayService,
+	getSoundboardService,
 	getEntranceSoundService,
 	getErrorI18nService,
 	getFavoriteMemeRepository,
@@ -422,6 +423,10 @@ class RequestServices implements RequestScopedServices {
 
 	get entranceSoundService() {
 		return getEntranceSoundService();
+	}
+
+	get soundboardService() {
+		return getSoundboardService();
 	}
 
 	get entranceSoundPlayService() {
