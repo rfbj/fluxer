@@ -34,3 +34,18 @@ export async function update(itemId: string, body: CosmeticItemUpdateRequest): P
 export async function remove(itemId: string): Promise<void> {
 	await http.delete(`/cosmetics/${itemId}`);
 }
+
+/** Fields of the profile patch that carry cosmetics (account or per-server). */
+export interface CosmeticPatchBody {
+	avatar_decoration_id?: string | null;
+	nameplate_id?: string | null;
+	profile_effect_id?: string | null;
+	display_name_styles?: {font_id: number; effect_id: number; colors: Array<number>} | null;
+	theme_colors?: Array<number> | null;
+}
+
+/** Saves the patch; the gateway then sends USER_UPDATE / GUILD_MEMBER_UPDATE to every client. */
+export async function savePatch(guildId: string | null, body: CosmeticPatchBody): Promise<void> {
+	const path = guildId ? `/guilds/${guildId}/members/@me` : '/users/@me';
+	await http.patch(path, {body});
+}
