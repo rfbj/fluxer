@@ -103,6 +103,8 @@ export interface UserRow {
 	display_name_effect?: number | null;
 	display_name_color_1?: number | null;
 	display_name_color_2?: number | null;
+	display_name_color_3?: number | null;
+	display_name_color_4?: number | null;
 	theme_color_primary?: number | null;
 	theme_color_accent?: number | null;
 	version: number;
@@ -187,6 +189,8 @@ export const USER_COLUMNS = [
 	'display_name_effect',
 	'display_name_color_1',
 	'display_name_color_2',
+	'display_name_color_3',
+	'display_name_color_4',
 	'theme_color_primary',
 	'theme_color_accent',
 	'version',
@@ -270,6 +274,8 @@ export const EMPTY_USER_ROW: UserRow = {
 	display_name_effect: null,
 	display_name_color_1: null,
 	display_name_color_2: null,
+	display_name_color_3: null,
+	display_name_color_4: null,
 	theme_color_primary: null,
 	theme_color_accent: null,
 	version: 1,

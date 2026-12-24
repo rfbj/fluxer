@@ -13,14 +13,18 @@ pub type UserField {
   Id
   Username
   Discriminator
+  DisplayNameStyles
   GlobalName
   Avatar
   AvatarColor
+  // Fork RFBJ (PRD-001 F1): profile cosmetics carried by partial users.
+  AvatarDecorationId
   Bot
   System
   Flags
   MentionFlags
   MentionReplyFlags
+  NameplateId
 }
 
 pub opaque type Profile {
@@ -39,13 +43,16 @@ pub type ProfileUpdate {
 const wire_order = [
   Avatar,
   AvatarColor,
+  AvatarDecorationId,
   Bot,
   Discriminator,
+  DisplayNameStyles,
   Flags,
   GlobalName,
   Id,
   MentionFlags,
   MentionReplyFlags,
+  NameplateId,
   System,
   Username,
 ]
@@ -63,6 +70,9 @@ fn field_name(field: UserField) -> String {
     Flags -> "flags"
     MentionFlags -> "mention_flags"
     MentionReplyFlags -> "mention_reply_flags"
+    AvatarDecorationId -> "avatar_decoration_id"
+    NameplateId -> "nameplate_id"
+    DisplayNameStyles -> "display_name_styles"
   }
 }
 
@@ -184,11 +194,19 @@ fn normalize(
       fields
       |> list.key_set(GlobalName, <<"null":utf8>>)
       |> list.key_set(Avatar, <<"null":utf8>>)
+      |> list.filter(fn(pair) { !is_cosmetic(pair.0) })
     False -> fields
   }
   list.filter_map(wire_order, fn(field) {
     list.key_find(fields, field) |> result.map(fn(value) { #(field, value) })
   })
+}
+
+fn is_cosmetic(field: UserField) -> Bool {
+  case field {
+    AvatarDecorationId | NameplateId | DisplayNameStyles -> True
+    _ -> False
+  }
 }
 
 fn encode(fields: List(#(UserField, BitArray))) -> BitArray {

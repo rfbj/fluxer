@@ -75,6 +75,10 @@ pub struct CosmeticColumns {
     pub display_name_color_1: Option<i32>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub display_name_color_2: Option<i32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub display_name_color_3: Option<i32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub display_name_color_4: Option<i32>,
 }
 
 fn optional_i64_from_number_or_string<'de, D>(deserializer: D) -> Result<Option<i64>, D::Error>
@@ -97,7 +101,12 @@ where
 impl CosmeticColumns {
     /// Same shape as `partialCosmeticWire` in the API (`fluxer_api/src/api/user/CosmeticMappers.ts`).
     pub fn to_wire(&self) -> PartialCosmetics {
-        let colors: Vec<i32> = [self.display_name_color_1, self.display_name_color_2]
+        let colors: Vec<i32> = [
+            self.display_name_color_1,
+            self.display_name_color_2,
+            self.display_name_color_3,
+            self.display_name_color_4,
+        ]
             .into_iter()
             .flatten()
             .collect();

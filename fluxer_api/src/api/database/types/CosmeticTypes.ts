@@ -52,6 +52,8 @@ export interface ProfileCosmeticRowFields {
 	display_name_effect?: number | null;
 	display_name_color_1?: number | null;
 	display_name_color_2?: number | null;
+	display_name_color_3?: number | null;
+	display_name_color_4?: number | null;
 	theme_color_primary?: number | null;
 	theme_color_accent?: number | null;
 }
@@ -64,6 +66,8 @@ export const PROFILE_COSMETIC_COLUMNS = [
 	'display_name_effect',
 	'display_name_color_1',
 	'display_name_color_2',
+	'display_name_color_3',
+	'display_name_color_4',
 	'theme_color_primary',
 	'theme_color_accent',
 ] as const satisfies ReadonlyArray<keyof ProfileCosmeticRowFields>;
@@ -76,6 +80,8 @@ export const EMPTY_PROFILE_COSMETIC_ROW: Required<ProfileCosmeticRowFields> = {
 	display_name_effect: null,
 	display_name_color_1: null,
 	display_name_color_2: null,
+	display_name_color_3: null,
+	display_name_color_4: null,
 	theme_color_primary: null,
 	theme_color_accent: null,
 };
@@ -98,7 +104,12 @@ export function profileCosmeticsFromRow(row: ProfileCosmeticRowFields): ProfileC
 		nameplateId: row.nameplate_id ?? null,
 		displayNameFont: row.display_name_font ?? null,
 		displayNameEffect: row.display_name_effect ?? null,
-		displayNameColors: [row.display_name_color_1, row.display_name_color_2].filter((c): c is number => c != null),
+		displayNameColors: [
+			row.display_name_color_1,
+			row.display_name_color_2,
+			row.display_name_color_3,
+			row.display_name_color_4,
+		].filter((c): c is number => c != null),
 		themeColors: [row.theme_color_primary, row.theme_color_accent].filter((c): c is number => c != null),
 	};
 }
@@ -112,6 +123,8 @@ export function profileCosmeticsToRow(cosmetics: ProfileCosmetics): Required<Pro
 		display_name_effect: cosmetics.displayNameEffect,
 		display_name_color_1: cosmetics.displayNameColors[0] ?? null,
 		display_name_color_2: cosmetics.displayNameColors[1] ?? null,
+		display_name_color_3: cosmetics.displayNameColors[2] ?? null,
+		display_name_color_4: cosmetics.displayNameColors[3] ?? null,
 		theme_color_primary: cosmetics.themeColors[0] ?? null,
 		theme_color_accent: cosmetics.themeColors[1] ?? null,
 	};

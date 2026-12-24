@@ -38,7 +38,7 @@ const PARTIAL_USER_COLUMNS: &str = "\
     mention_flags, temp_banned_until, pending_deletion_at, deletion_reason_code, \
     content_hidden_since, hidden_profile_badges, \
     avatar_decoration_id, nameplate_id, display_name_font, display_name_effect, \
-    display_name_color_1, display_name_color_2";
+    display_name_color_1, display_name_color_2, display_name_color_3, display_name_color_4";
 const USER_BATCH_SIZE: usize = 128;
 const USER_BATCH_CONCURRENCY: usize = 8;
 const USER_CACHE_MIN_GENERATION_STRIPES: usize = 4096;
@@ -136,6 +136,8 @@ struct PartialUserScyllaRow {
     display_name_effect: Option<i32>,
     display_name_color_1: Option<i32>,
     display_name_color_2: Option<i32>,
+    display_name_color_3: Option<i32>,
+    display_name_color_4: Option<i32>,
 }
 
 #[cfg(feature = "scylla")]
@@ -167,6 +169,8 @@ impl From<PartialUserScyllaRow> for PartialUserDbRow {
                 display_name_effect: row.display_name_effect,
                 display_name_color_1: row.display_name_color_1,
                 display_name_color_2: row.display_name_color_2,
+                display_name_color_3: row.display_name_color_3,
+                display_name_color_4: row.display_name_color_4,
             },
         }
     }

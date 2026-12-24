@@ -9,7 +9,7 @@ import {
 	COSMETIC_NAME_MAX_LENGTH,
 	COSMETIC_NAME_MIN_LENGTH,
 	COSMETIC_STATUSES,
-	DISPLAY_NAME_EFFECTS,
+	DISPLAY_NAME_EFFECT_COUNT,
 	DISPLAY_NAME_FONT_COUNT,
 	DISPLAY_NAME_MAX_COLORS,
 } from '@fluxer/constants/src/CosmeticConstants';
@@ -38,9 +38,9 @@ export const DisplayNameStylesSchema = z.strictObject({
 		.number()
 		.int()
 		.min(0)
-		.max(DISPLAY_NAME_EFFECTS.length - 1)
+		.max(DISPLAY_NAME_EFFECT_COUNT - 1)
 		.describe('Display name effect: 0 solid, 1 gradient, 2 glow, 3 neon, 4 toon'),
-	colors: z.array(ColorType).max(DISPLAY_NAME_MAX_COLORS).describe('Up to two colors as integers'),
+	colors: z.array(ColorType).max(DISPLAY_NAME_MAX_COLORS).describe('Up to four colors as integers'),
 });
 export type DisplayNameStyles = z.infer<typeof DisplayNameStylesSchema>;
 

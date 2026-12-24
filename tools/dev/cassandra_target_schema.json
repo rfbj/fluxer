@@ -4764,6 +4764,14 @@
 					"type": "int"
 				},
 				{
+					"name": "display_name_color_3",
+					"type": "int"
+				},
+				{
+					"name": "display_name_color_4",
+					"type": "int"
+				},
+				{
 					"name": "theme_color_primary",
 					"type": "int"
 				},
@@ -8996,6 +9004,14 @@
 				},
 				{
 					"name": "display_name_color_2",
+					"type": "int"
+				},
+				{
+					"name": "display_name_color_3",
+					"type": "int"
+				},
+				{
+					"name": "display_name_color_4",
 					"type": "int"
 				},
 				{

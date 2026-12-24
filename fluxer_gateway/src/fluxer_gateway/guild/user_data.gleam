@@ -16,6 +16,8 @@ import gleam/result
 const partial_user_fields = [
   "id", "username", "discriminator", "global_name", "avatar", "avatar_color",
   "bot", "system", "flags", "mention_flags", "mention_reply_flags",
+  // Fork RFBJ (PRD-001 F1): profile cosmetics carried by partial users.
+  "avatar_decoration_id", "nameplate_id", "display_name_styles",
 ]
 
 pub fn refresh_author(
@@ -127,6 +129,10 @@ fn normalize(value: Dynamic) -> List(#(String, Field)) {
         }
         case restricted, field {
           True, "global_name" | True, "avatar" -> Ok(#(field, Null))
+          True, "avatar_decoration_id"
+          | True, "nameplate_id"
+          | True, "display_name_styles"
+          -> Error(Nil)
           _, _ -> Ok(#(field, normalized))
         }
       }
