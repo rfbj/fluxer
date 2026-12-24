@@ -3501,6 +3501,77 @@
 			"options": "CLUSTERING ORDER BY (position ASC) AND gc_grace_seconds = 86400"
 		},
 		{
+			"name": "cosmetic_items",
+			"columns": [
+				{
+					"name": "bucket",
+					"type": "int"
+				},
+				{
+					"name": "item_id",
+					"type": "bigint"
+				},
+				{
+					"name": "kind",
+					"type": "text"
+				},
+				{
+					"name": "name",
+					"type": "text"
+				},
+				{
+					"name": "category",
+					"type": "text"
+				},
+				{
+					"name": "asset_hash",
+					"type": "text"
+				},
+				{
+					"name": "asset_ext",
+					"type": "text"
+				},
+				{
+					"name": "width",
+					"type": "int"
+				},
+				{
+					"name": "height",
+					"type": "int"
+				},
+				{
+					"name": "size_bytes",
+					"type": "int"
+				},
+				{
+					"name": "animated",
+					"type": "boolean"
+				},
+				{
+					"name": "owner_user_id",
+					"type": "bigint"
+				},
+				{
+					"name": "status",
+					"type": "text"
+				},
+				{
+					"name": "position",
+					"type": "int"
+				},
+				{
+					"name": "created_at",
+					"type": "timestamp"
+				},
+				{
+					"name": "version",
+					"type": "int"
+				}
+			],
+			"primary_key": "((bucket), item_id)",
+			"options": ""
+		},
+		{
 			"name": "dm_states",
 			"columns": [
 				{
@@ -4662,6 +4733,42 @@
 				},
 				{
 					"name": "version",
+					"type": "int"
+				},
+				{
+					"name": "avatar_decoration_id",
+					"type": "bigint"
+				},
+				{
+					"name": "profile_effect_id",
+					"type": "bigint"
+				},
+				{
+					"name": "nameplate_id",
+					"type": "bigint"
+				},
+				{
+					"name": "display_name_font",
+					"type": "int"
+				},
+				{
+					"name": "display_name_effect",
+					"type": "int"
+				},
+				{
+					"name": "display_name_color_1",
+					"type": "int"
+				},
+				{
+					"name": "display_name_color_2",
+					"type": "int"
+				},
+				{
+					"name": "theme_color_primary",
+					"type": "int"
+				},
+				{
+					"name": "theme_color_accent",
 					"type": "int"
 				}
 			],
@@ -8862,6 +8969,42 @@
 				{
 					"name": "email_delivered_after_bounce_at",
 					"type": "timestamp"
+				},
+				{
+					"name": "avatar_decoration_id",
+					"type": "bigint"
+				},
+				{
+					"name": "profile_effect_id",
+					"type": "bigint"
+				},
+				{
+					"name": "nameplate_id",
+					"type": "bigint"
+				},
+				{
+					"name": "display_name_font",
+					"type": "int"
+				},
+				{
+					"name": "display_name_effect",
+					"type": "int"
+				},
+				{
+					"name": "display_name_color_1",
+					"type": "int"
+				},
+				{
+					"name": "display_name_color_2",
+					"type": "int"
+				},
+				{
+					"name": "theme_color_primary",
+					"type": "int"
+				},
+				{
+					"name": "theme_color_accent",
+					"type": "int"
 				}
 			],
 			"primary_key": "((user_id))",

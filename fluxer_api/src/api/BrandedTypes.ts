@@ -32,6 +32,7 @@ export type SavedMessageItemID = Brand<bigint, 'SavedMessageItemID'>;
 export type ApplicationID = Brand<bigint, 'ApplicationID'>;
 export type EntranceSoundID = Brand<bigint, 'EntranceSoundID'>;
 export type SoundboardSoundID = Brand<bigint, 'SoundboardSoundID'>;
+export type CosmeticItemID = Brand<bigint, 'CosmeticItemID'>;
 export type InviteCode = Brand<string, 'InviteCode'>;
 export type VanityURLCode = Brand<string, 'VanityURLCode'>;
 export type EmailVerificationToken = Brand<string, 'EmailVerificationToken'>;
@@ -105,6 +106,9 @@ export function createEntranceSoundID<T extends bigint>(id: T extends BrandedVal
 
 export function createSoundboardSoundID<T extends bigint>(id: T extends BrandedValue ? never : T): SoundboardSoundID {
 	return brand<T, 'SoundboardSoundID'>(id);
+}
+export function createCosmeticItemID<T extends bigint>(id: T extends BrandedValue ? never : T): CosmeticItemID {
+	return brand<T, 'CosmeticItemID'>(id);
 }
 
 export function createInviteCode<T extends string>(code: T extends BrandedValue ? never : T): InviteCode {

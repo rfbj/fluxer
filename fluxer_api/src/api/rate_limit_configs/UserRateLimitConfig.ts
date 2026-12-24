@@ -268,6 +268,18 @@ export const UserRateLimitConfigs = {
 		bucket: 'user:entrance_sound:mutate',
 		config: {limit: 20, windowMs: ms('1 minute')},
 	} as RouteRateLimitConfig,
+	USER_COSMETIC_LIST: {
+		bucket: 'user:cosmetic:list',
+		config: {limit: 60, windowMs: ms('1 minute')},
+	} as RouteRateLimitConfig,
+	USER_COSMETIC_UPLOAD: {
+		bucket: 'user:cosmetic:upload',
+		config: {limit: 5, windowMs: ms('5 minutes')},
+	} as RouteRateLimitConfig,
+	USER_COSMETIC_MUTATE: {
+		bucket: 'user:cosmetic:mutate',
+		config: {limit: 30, windowMs: ms('1 minute')},
+	} as RouteRateLimitConfig,
 	USER_AGE_RANGE_REMOVE: {
 		bucket: 'user:age_range:remove',
 		config: {limit: 5, windowMs: ms('1 minute')},

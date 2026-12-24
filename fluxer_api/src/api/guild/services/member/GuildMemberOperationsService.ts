@@ -11,6 +11,7 @@ import {
 } from '@app/api/BrandedTypes';
 import type {ChannelService} from '@app/api/channel/services/ChannelService';
 import {assertMutableUserId, SYSTEM_USER_ID} from '@app/api/constants/Core';
+import {type ProfileCosmetics, profileCosmeticsToRow} from '@app/api/database/types/CosmeticTypes';
 import type {GuildMemberRow} from '@app/api/database/types/GuildTypes';
 import type {UserGuildSettingsRow} from '@app/api/database/types/UserTypes';
 import type {GuildAuditLogService} from '@app/api/guild/GuildAuditLogService';
@@ -51,6 +52,7 @@ import {assertGuildHasStageChannels} from '@app/api/stage/StageChannelsGate';
 import {assertAccountNotLimited} from '@app/api/user/AccountLimit';
 import type {TierContext} from '@app/api/user/AccountTier';
 import {assertTierAllows, canReachOthers, isInteractionTierEnforced, NO_TIER_CONTEXT} from '@app/api/user/AccountTier';
+import {type CosmeticPatch, hasCosmeticPatch} from '@app/api/user/cosmetics/CosmeticService';
 import type {UserRepository} from '@app/api/user/repositories/UserRepository';
 import {dispatchUserGuildSettingsUpdate} from '@app/api/user/UserGuildSettingsThreadView';
 import {isProfileSubstringExempt} from '@app/api/user/UserHelpers';
@@ -121,6 +123,8 @@ interface MemberUpdateData {
 	deaf?: boolean;
 	communication_disabled_until?: Date | null;
 	is_premium_sanitized?: boolean;
+	/** Fork RFBJ (PRD-001 F1/D2): per-server cosmetics, set only by the member themself. */
+	cosmetics?: ProfileCosmetics;
 }
 
 interface PreparedMemberAssets {
@@ -349,6 +353,21 @@ export class GuildMemberOperationsService {
 			} catch (error) {
 				await this.rollbackPreparedAssets(preparedAssets);
 				throw error;
+			}
+			const cosmeticPatch = effectiveData as CosmeticPatch;
+			if (hasCosmeticPatch(cosmeticPatch)) {
+				try {
+					// Loaded on demand to keep module init acyclic.
+					const {getCosmeticService} = await import('@app/api/middleware/ServiceSingletons');
+					updateData.cosmetics = await getCosmeticService().applyPatch(
+						targetUser,
+						targetMember.cosmetics,
+						cosmeticPatch,
+					);
+				} catch (error) {
+					await this.rollbackPreparedAssets(preparedAssets);
+					throw error;
+				}
 			}
 		}
 		await this.updateVoiceAndChannel({
@@ -773,6 +792,7 @@ export class GuildMemberOperationsService {
 					: targetMember.communicationDisabledUntil,
 			temporary: shouldRemoveTemporaryStatus ? false : targetMember.isTemporary,
 			is_premium_sanitized: updateData.is_premium_sanitized ?? targetMember.isPremiumSanitized,
+			...(updateData.cosmetics ? profileCosmeticsToRow(updateData.cosmetics) : {}),
 		};
 	}
 

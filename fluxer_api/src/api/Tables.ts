@@ -138,6 +138,7 @@ import {
 	type WebhooksBySourceChannelRow,
 } from '@app/api/database/types/ChannelTypes';
 import {USER_CONNECTION_STORAGE_COLUMNS, type UserConnectionStorageRow} from '@app/api/database/types/ConnectionTypes';
+import {COSMETIC_ITEM_COLUMNS, type CosmeticItemRow} from '@app/api/database/types/CosmeticTypes';
 import {CUSTOM_BADGE_COLUMNS, type CustomBadgeRow} from '@app/api/database/types/CustomBadgeTypes';
 import {
 	ENFORCEMENT_DECISION_BY_SUBJECT_COLUMNS,
@@ -1622,6 +1623,12 @@ export const UserExtensionData = defineTable<UserExtensionDataRow, 'user_id' | '
 	columns: USER_EXTENSION_DATA_COLUMNS,
 	primaryKey: ['user_id', 'extension'],
 	partitionKey: ['user_id'],
+});
+export const CosmeticItems = defineTable<CosmeticItemRow, 'bucket' | 'item_id', 'bucket'>({
+	name: 'cosmetic_items',
+	columns: COSMETIC_ITEM_COLUMNS,
+	primaryKey: ['bucket', 'item_id'],
+	partitionKey: ['bucket'],
 });
 export const CustomBadges = defineTable<CustomBadgeRow, 'badge_id'>({
 	name: 'custom_badges',

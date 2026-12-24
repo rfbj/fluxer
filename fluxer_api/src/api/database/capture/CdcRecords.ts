@@ -90,6 +90,7 @@ export const CDC_TABLES: ReadonlySet<string> = new Set([
 	'billing_subscriptions',
 	'blocklist_entries',
 	'channels',
+	'cosmetic_items',
 	'crossposted_messages',
 	'custom_badges',
 	'dm_states',

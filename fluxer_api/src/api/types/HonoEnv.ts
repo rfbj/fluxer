@@ -59,6 +59,7 @@ import type {SearchService} from '@app/api/search/SearchService';
 import type {StageService} from '@app/api/stage/StageService';
 import type {StripeService} from '@app/api/stripe/StripeService';
 import type {ThemeService} from '@app/api/theme/ThemeService';
+import type {CosmeticService} from '@app/api/user/cosmetics/CosmeticService';
 import type {EntranceSoundPlayService} from '@app/api/user/entrance_sound/EntranceSoundPlayService';
 import type {EntranceSoundService} from '@app/api/user/entrance_sound/EntranceSoundService';
 import type {UserRepository} from '@app/api/user/repositories/UserRepository';
@@ -132,6 +133,7 @@ export interface HonoEnv {
 		entranceSoundService: EntranceSoundService;
 		entranceSoundPlayService: EntranceSoundPlayService;
 		soundboardService: SoundboardService;
+		cosmeticService: CosmeticService;
 		favoriteMemeService: FavoriteMemeService;
 		favoriteMemeRequestService: FavoriteMemeRequestService;
 		gatewayService: IGatewayService;

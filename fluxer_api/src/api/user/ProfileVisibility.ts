@@ -78,6 +78,9 @@ export function hiddenUserPartial(partial: UserPartialResponse): UserPartialResp
 		global_name: null,
 		avatar: null,
 		avatar_color: null,
+		avatar_decoration_id: undefined,
+		nameplate_id: undefined,
+		display_name_styles: undefined,
 	};
 }
 
@@ -90,5 +93,14 @@ export function isHiddenPartial(
 }
 
 export function hiddenGuildMember(member: GuildMemberResponse): GuildMemberResponse {
-	return {...member, nick: null, avatar: null, banner: null, accent_color: null};
+	return {
+		...member,
+		nick: null,
+		avatar: null,
+		banner: null,
+		accent_color: null,
+		avatar_decoration_id: undefined,
+		nameplate_id: undefined,
+		display_name_styles: undefined,
+	};
 }

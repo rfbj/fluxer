@@ -17,6 +17,7 @@ import type {GuildMember} from '@app/api/models/GuildMember';
 import type {GuildRole} from '@app/api/models/GuildRole';
 import type {GuildSelfAssignableRoleSection} from '@app/api/models/GuildSelfAssignableRoleSection';
 import type {GuildSticker} from '@app/api/models/GuildSticker';
+import {partialCosmeticWire} from '@app/api/user/CosmeticMappers';
 import {hiddenGuildMember, isHiddenPartial} from '@app/api/user/ProfileVisibility';
 import {getEffectiveGuildMfaLevel} from '@fluxer/constants/src/GuildConstants';
 import {STAGE_LIMITS} from '@fluxer/constants/src/StageConstants';
@@ -158,6 +159,7 @@ function mapMemberFields(member: GuildMember, userPartial: UserPartialResponse):
 			member.isPremiumSanitized && member.avatarHash ? stripAnimationPrefix(member.avatarHash) : member.avatarHash,
 		banner: member.isPremiumSanitized ? null : member.bannerHash,
 		accent_color: member.accentColor,
+		...partialCosmeticWire(member.cosmetics),
 		roles: Array.from(member.roleIds).map((id) => id.toString()),
 		joined_at: member.joinedAt.toISOString(),
 		mute: isTimedOut ? true : member.isMute,

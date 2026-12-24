@@ -1,6 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import type {GuildID, InviteCode, RoleID, UserID} from '@app/api/BrandedTypes';
+import {
+	type ProfileCosmetics,
+	profileCosmeticsFromRow,
+	profileCosmeticsToRow,
+} from '@app/api/database/types/CosmeticTypes';
 import type {GuildMemberRow} from '@app/api/database/types/GuildTypes';
 import type {JoinSourceType} from '@fluxer/constants/src/GuildConstants';
 import type {MentionReplyPreference} from '@fluxer/constants/src/UserConstants';
@@ -26,6 +31,8 @@ export class GuildMember {
 	readonly isTemporary: boolean;
 	readonly profileFlags: number;
 	readonly mentionFlags: MentionReplyPreference;
+	/** Fork RFBJ (PRD-001 F1/D2): per-server overrides; an empty field uses the global profile. */
+	readonly cosmetics: ProfileCosmetics;
 	readonly version: number;
 
 	constructor(row: GuildMemberRow) {
@@ -49,6 +56,7 @@ export class GuildMember {
 		this.isTemporary = row.temporary ?? false;
 		this.profileFlags = row.profile_flags ?? 0;
 		this.mentionFlags = row.mention_flags ?? 0;
+		this.cosmetics = profileCosmeticsFromRow(row);
 		this.version = row.version;
 	}
 
@@ -75,6 +83,7 @@ export class GuildMember {
 			profile_flags: this.profileFlags || null,
 			mention_flags: this.mentionFlags || null,
 			version: this.version,
+			...profileCosmeticsToRow(this.cosmetics),
 		};
 	}
 }

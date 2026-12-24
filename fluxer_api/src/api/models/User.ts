@@ -2,6 +2,11 @@
 
 import type {UserID} from '@app/api/BrandedTypes';
 import {LocalDate} from '@app/api/database/LocalDate';
+import {
+	type ProfileCosmetics,
+	profileCosmeticsFromRow,
+	profileCosmeticsToRow,
+} from '@app/api/database/types/CosmeticTypes';
 import type {UserRow} from '@app/api/database/types/UserTypes';
 import {checkIsPremium, getEffectivePremiumUntil} from '@app/api/user/UserHelpers';
 import {type AttestedAgeFloor, isAttestedAgeFloor} from '@fluxer/constants/src/AgeRangeConstants';
@@ -85,6 +90,7 @@ export class User {
 	readonly emailBouncedProvider: string | null;
 	readonly emailBouncedDetails: string | null;
 	readonly emailDeliveredAfterBounceAt: Date | null;
+	readonly cosmetics: ProfileCosmetics;
 	readonly version: number;
 
 	constructor(row: UserRow) {
@@ -159,6 +165,7 @@ export class User {
 		this.emailBouncedProvider = row.email_bounced_provider ?? null;
 		this.emailBouncedDetails = row.email_bounced_details ?? null;
 		this.emailDeliveredAfterBounceAt = row.email_delivered_after_bounce_at ?? null;
+		this.cosmetics = profileCosmeticsFromRow(row);
 		this.version = row.version;
 	}
 
@@ -251,6 +258,7 @@ export class User {
 			email_bounced_provider: this.emailBouncedProvider,
 			email_bounced_details: this.emailBouncedDetails,
 			email_delivered_after_bounce_at: this.emailDeliveredAfterBounceAt,
+			...profileCosmeticsToRow(this.cosmetics),
 			version: this.version,
 		};
 	}

@@ -682,5 +682,9 @@
 	"webhooks.service_forum_unsupported": "Este serviço de webhook não consegue publicar em um canal de fórum ou de mídia sem um `thread_id`.",
 	"webhooks.thread_name_requires_forum": "`thread_name` e `applied_tags` só funcionam em canais de fórum e de mídia.",
 	"webhooks.unknown_webhook": "Webhook desconhecido.",
-	"webhooks.webhook_name_length_invalid": "O nome do webhook deve ter entre {min} e {max} caracteres."
+	"webhooks.webhook_name_length_invalid": "O nome do webhook deve ter entre {min} e {max} caracteres.",
+	"cosmetics.not_found": "Este item não existe ou você não pode usá-lo.",
+	"cosmetics.quota_reached": "Você atingiu o limite de {max, number} itens enviados.",
+	"cosmetics.invalid_dimensions": "Este item precisa ter exatamente {width, number}×{height, number} pixels.",
+	"cosmetics.kind_mismatch": "Este item não pode ser usado neste lugar."
 }

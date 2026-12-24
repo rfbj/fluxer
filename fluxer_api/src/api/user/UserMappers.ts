@@ -21,6 +21,13 @@ import {
 	getVerificationNeed,
 	isInteractionTierEnforced,
 } from '@app/api/user/AccountTier';
+import {
+	EMPTY_PROFILE_COSMETIC_WIRE,
+	partialCosmeticWire,
+	profileCosmeticWire,
+	samePartialCosmetics,
+	withoutPartialCosmetics,
+} from '@app/api/user/CosmeticMappers';
 import {isDateOfBirthMissing, isDateOfBirthSkippable} from '@app/api/user/DateOfBirth';
 import {hiddenUserPartial, isProfileHidden} from '@app/api/user/ProfileVisibility';
 import {deprecatedBadgeHideFields} from '@app/api/user/profile_badges/HiddenProfileBadges';
@@ -81,7 +88,7 @@ function sortUserIds(userIds: Iterable<UserID>): Array<string> {
 export function mapUserToPartialResponse(user: User): UserPartialResponse {
 	const partial = mapUserToOwnPartialResponse(user);
 	if (isProfileHidden(user) && !isDeletedForDisplay(user)) return hiddenUserPartial(partial);
-	return isProfileRestricted(user) ? {...partial, global_name: null, avatar: null} : partial;
+	return isProfileRestricted(user) ? withoutPartialCosmetics({...partial, global_name: null, avatar: null}) : partial;
 }
 
 function isProfileRestricted(user: User): boolean {
@@ -122,6 +129,7 @@ function mapUserToOwnPartialResponse(user: User): UserPartialResponse {
 		flags: mapUserFlagsToPublicBitfield(user),
 		mention_flags: toLegacyMentionFlags(user.mentionFlags) || undefined,
 		mention_reply_flags: user.mentionFlags || undefined,
+		...partialCosmeticWire(user.cosmetics),
 	};
 }
 
@@ -138,7 +146,8 @@ export function hasPartialUserFieldsChanged(oldUser: User, newUser: User): boole
 		oldPartial.system !== newPartial.system ||
 		oldPartial.flags !== newPartial.flags ||
 		oldPartial.mention_flags !== newPartial.mention_flags ||
-		oldPartial.mention_reply_flags !== newPartial.mention_reply_flags
+		oldPartial.mention_reply_flags !== newPartial.mention_reply_flags ||
+		!samePartialCosmetics(oldPartial, newPartial)
 	);
 }
 
@@ -162,6 +171,8 @@ export function mapUserToPrivateResponse(user: User): UserPrivateResponse {
 		bio: user.bio,
 		pronouns: user.pronouns,
 		accent_color: user.accentColor,
+		profile_effect_id: user.cosmetics.profileEffectId?.toString() ?? null,
+		theme_colors: profileCosmeticWire(user.cosmetics).theme_colors,
 		timezone: user.timezone,
 		timezone_privacy_flags: user.timezonePrivacyFlags,
 		banner: stripBannerForUser(user),
@@ -224,7 +235,14 @@ export function mapUserToProfileResponse(
 	options?: {restrictProfile?: boolean; viewerIsSelf?: boolean},
 ): UserProfileResponse {
 	if (isProfileHidden(user) || (isProfileRestricted(user) && !options?.viewerIsSelf)) {
-		return {bio: null, pronouns: null, banner: null, banner_color: null, accent_color: null};
+		return {
+			bio: null,
+			pronouns: null,
+			banner: null,
+			banner_color: null,
+			accent_color: null,
+			...EMPTY_PROFILE_COSMETIC_WIRE,
+		};
 	}
 	if (options?.restrictProfile) {
 		return {
@@ -233,6 +251,7 @@ export function mapUserToProfileResponse(
 			banner: stripBannerForUser(user),
 			banner_color: user.bannerColor,
 			accent_color: user.accentColor,
+			...profileCosmeticWire(user.cosmetics),
 		};
 	}
 	return {
@@ -241,6 +260,7 @@ export function mapUserToProfileResponse(
 		banner: stripBannerForUser(user),
 		banner_color: user.bannerColor,
 		accent_color: user.accentColor,
+		...profileCosmeticWire(user.cosmetics),
 	};
 }
 
@@ -273,7 +293,7 @@ export function mapGuildMemberToProfileResponse(
 ): UserProfileResponse | null {
 	if (!guildMember) return null;
 	if (options?.hidden) {
-		return {bio: null, pronouns: null, banner: null, accent_color: null};
+		return {bio: null, pronouns: null, banner: null, accent_color: null, ...EMPTY_PROFILE_COSMETIC_WIRE};
 	}
 	if (options?.restrictProfile) {
 		return {
@@ -281,6 +301,7 @@ export function mapGuildMemberToProfileResponse(
 			pronouns: null,
 			banner: guildMember.isPremiumSanitized ? null : guildMember.bannerHash,
 			accent_color: guildMember.accentColor,
+			...profileCosmeticWire(guildMember.cosmetics),
 		};
 	}
 	return {
@@ -288,6 +309,7 @@ export function mapGuildMemberToProfileResponse(
 		pronouns: guildMember.pronouns,
 		banner: guildMember.isPremiumSanitized ? null : guildMember.bannerHash,
 		accent_color: guildMember.accentColor,
+		...profileCosmeticWire(guildMember.cosmetics),
 	};
 }
 

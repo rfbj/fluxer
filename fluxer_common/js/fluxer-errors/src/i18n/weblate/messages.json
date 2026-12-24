@@ -682,5 +682,9 @@
 	"webhooks.service_forum_unsupported": "This webhook service can't post to a forum or media channel without a `thread_id`.",
 	"webhooks.thread_name_requires_forum": "`thread_name` and `applied_tags` only work in forum and media channels.",
 	"webhooks.unknown_webhook": "Unknown webhook.",
-	"webhooks.webhook_name_length_invalid": "Webhook name must be between {min} and {max} characters."
+	"webhooks.webhook_name_length_invalid": "Webhook name must be between {min} and {max} characters.",
+	"cosmetics.not_found": "This cosmetic does not exist or you cannot use it.",
+	"cosmetics.quota_reached": "You can't upload more than {max, number} cosmetics.",
+	"cosmetics.invalid_dimensions": "This cosmetic must be exactly {width, number}×{height, number} pixels.",
+	"cosmetics.kind_mismatch": "This cosmetic cannot be used in this slot."
 }
