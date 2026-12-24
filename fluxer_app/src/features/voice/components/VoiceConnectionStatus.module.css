@@ -626,3 +626,33 @@
 .controlReserved {
 	visibility: hidden;
 }
+
+/* fork rfbj: linha única telefone + nome do canal, colorida pelo estado da conexão */
+.channelStatusButton {
+	display: flex;
+	align-items: center;
+	min-height: 2rem;
+}
+
+.channelStatusInner {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--spacing-2);
+	min-width: 0;
+	max-width: 100%;
+}
+
+.channelStatusIcon {
+	height: 1.25rem;
+	width: 1.25rem;
+	flex-shrink: 0;
+	color: inherit;
+}
+
+.channelStatusName {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: inherit;
+}
