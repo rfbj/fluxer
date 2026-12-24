@@ -27,3 +27,13 @@ export function cosmeticAssetURL(baseUrl: string, options: {pixels: number; anim
 export function intToCssColor(value: number): string {
 	return `#${(value & 0xffffff).toString(16).padStart(6, '0')}`;
 }
+
+/**
+ * Card background for theme colors [primary, accent]. The theme's own background is laid over the
+ * gradient at 72% so text keeps the contrast of the active theme.
+ */
+export function themeBackground(themeColors: ReadonlyArray<number> | null | undefined): string | undefined {
+	if (!themeColors || themeColors.length < 2) return undefined;
+	const veil = 'color-mix(in srgb, var(--background-primary) 72%, transparent)';
+	return `linear-gradient(${veil}, ${veil}), linear-gradient(180deg, ${intToCssColor(themeColors[0])}, ${intToCssColor(themeColors[1])})`;
+}

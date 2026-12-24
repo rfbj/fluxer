@@ -1,0 +1,26 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Fork RFBJ (PRD-001 F2): nameplate behind a member/DM row. The host gets its own stacking
+   context so the plate (z-index -1) stays behind the row content and above the row background. */
+
+.host {
+	position: relative;
+	isolation: isolate;
+}
+
+.nameplate {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	overflow: hidden;
+	border-radius: inherit;
+	pointer-events: none;
+}
+
+.image {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: right center;
+	opacity: 0.9;
+	user-select: none;
+}

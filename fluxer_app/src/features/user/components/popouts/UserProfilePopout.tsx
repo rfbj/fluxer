@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import {effectiveCosmetics} from '@app/features/cosmetics/models/UserCosmetics';
 import {UserSettingsModal} from '@app/features/app/components/dialogs/LoadableSettingsModals';
 import {CustomStatusDisplay} from '@app/features/app/components/shared/custom_status_display/CustomStatusDisplay';
 import {useHover} from '@app/features/app/hooks/useHover';
@@ -308,6 +309,12 @@ export const UserProfilePopout: React.FC<UserProfilePopoutProps> = observer(
 					displayName={displayName}
 					displayNameClassName={styles.profileDisplayName}
 					user={user}
+					nameStyles={
+						isWebhook
+							? null
+							: effectiveCosmetics(user.cosmetics, (providedGuildMember ?? storedGuildMember)?.cosmetics)
+									.displayNameStyles
+					}
 					pronouns={profileData?.pronouns}
 					showUsername={!isWebhook}
 					isClickable={!isWebhook}
@@ -420,6 +427,7 @@ export const UserProfilePopout: React.FC<UserProfilePopoutProps> = observer(
 						hoverRef={hoverRef}
 						className={cardClassName}
 						style={PROFILE_POPOUT_GEOMETRY_STYLE}
+						cosmetics={isWebhook ? null : profile?.getEffectiveCosmetics()}
 						data-flx="user.user-profile-popout.profile-card-layout"
 					>
 						{profileBanner}

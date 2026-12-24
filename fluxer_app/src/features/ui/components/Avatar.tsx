@@ -130,7 +130,7 @@ const AvatarComponent = React.forwardRef<HTMLDivElement, AvatarProps>(
 			userId,
 		]);
 		const decorationId =
-			hideDecoration || size < DECORATION_MIN_SIZE || customAvatarUrl !== undefined
+			hideDecoration || size < DECORATION_MIN_SIZE
 				? null
 				: effectiveCosmetics(user.cosmetics, guildMember?.cosmetics).avatarDecorationId;
 		const statusLabel = status != null ? getStatusTypeLabel(i18n, status) : null;

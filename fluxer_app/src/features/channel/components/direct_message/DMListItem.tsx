@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import {Nameplate, nameplateHostClassName} from '@app/features/cosmetics/components/Nameplate';
 import {Routes} from '@app/app/Routes';
 import Accessibility, {DMMessagePreviewMode} from '@app/features/accessibility/state/Accessibility';
 import {LongPressable} from '@app/features/app/components/LongPressable';
@@ -492,6 +493,7 @@ const ResolvedDMListItem = observer(function ResolvedDMListItem({
 			</>
 		);
 	}
+	const dmNameplateId = isGroupDM ? null : (recipient?.cosmetics.nameplateId ?? null);
 	let itemClassName = styles.dmItem;
 	if (isSelected) {
 		itemClassName = styles.dmItemSelected;
@@ -502,7 +504,12 @@ const ResolvedDMListItem = observer(function ResolvedDMListItem({
 		<FocusRing offset={-2} data-flx="channel.direct-message.dm-list-item.focus-ring--2">
 			<div
 				ref={setDesktopRef}
-				className={clsx(itemClassName, isMuted && styles.dmItemMuted, contextMenuOpen && styles.contextMenuActive)}
+				className={clsx(
+					itemClassName,
+					isMuted && styles.dmItemMuted,
+					contextMenuOpen && styles.contextMenuActive,
+					dmNameplateId && nameplateHostClassName,
+				)}
 				onClick={handleNavigate}
 				{...locationTabLinkProps(Routes.dmChannel(channel.id))}
 				onContextMenu={handleContextMenu}
@@ -523,6 +530,9 @@ const ResolvedDMListItem = observer(function ResolvedDMListItem({
 				}}
 				data-flx="channel.direct-message.dm-list-item.dm-item-selected.navigate-to"
 			>
+				{dmNameplateId && (
+					<Nameplate itemId={dmNameplateId} data-flx="channel.direct-message.dm-list-item.nameplate" />
+				)}
 				<AnimatePresence data-flx="channel.direct-message.dm-list-item.animate-presence--2">
 					{unreadState.shouldShowUnreadIndicator && (
 						<div

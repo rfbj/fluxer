@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import {StyledDisplayName} from '@app/features/cosmetics/components/StyledDisplayName';
+import {effectiveCosmetics} from '@app/features/cosmetics/models/UserCosmetics';
 import {useContextMenuHoverState} from '@app/features/app/hooks/useContextMenuHoverState';
 import {CrosspostCommunityPopout} from '@app/features/channel/components/CrosspostCommunityPopout';
 import {useMaybeMessageViewContext} from '@app/features/channel/components/MessageViewContext';
@@ -64,7 +66,12 @@ export const MessageUsername = observer(
 					onKeyDown={handleKeyDown}
 					data-flx="channel.message-username.context-menu-underline.key-down"
 				>
-					{displayName}
+					<StyledDisplayName
+						nameStyles={previewName ? null : effectiveCosmetics(user.cosmetics, member?.cosmetics).displayNameStyles}
+						data-flx="channel.message-username.styled-name"
+					>
+						{displayName}
+					</StyledDisplayName>
 				</span>
 			</FocusRing>
 		);

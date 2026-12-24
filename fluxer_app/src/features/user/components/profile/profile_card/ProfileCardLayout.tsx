@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import {ProfileEffect} from '@app/features/cosmetics/components/ProfileEffect';
+import type {UserCosmetics} from '@app/features/cosmetics/models/UserCosmetics';
+import {themeBackground} from '@app/features/cosmetics/utils/CosmeticMedia';
 import styles from '@app/features/user/components/profile/profile_card/ProfileCardLayout.module.css';
 import {Trans} from '@lingui/react/macro';
 import {clsx} from 'clsx';
@@ -14,11 +17,17 @@ interface ProfileCardLayoutProps {
 	className?: string;
 	style?: React.CSSProperties;
 	children: React.ReactNode;
+	/** Fork RFBJ (PRD-001 F2): profile effect and theme colors of the card. */
+	cosmetics?: UserCosmetics | null;
 }
 
 export const ProfileCardLayout: React.FC<ProfileCardLayoutProps> = observer(
-	({borderColor, showPreviewLabel = false, hoverRef, className, style, children}) => {
-		const cardStyle = useMemo<React.CSSProperties>(() => ({...style, borderColor}), [borderColor, style]);
+	({borderColor, showPreviewLabel = false, hoverRef, className, style, children, cosmetics}) => {
+		const themeImage = themeBackground(cosmetics?.themeColors);
+		const cardStyle = useMemo<React.CSSProperties>(
+			() => (themeImage ? {...style, borderColor, backgroundImage: themeImage} : {...style, borderColor}),
+			[borderColor, style, themeImage],
+		);
 		return (
 			<div data-flx="user.profile.profile-card.profile-card-layout.div">
 				{showPreviewLabel && (
@@ -33,6 +42,12 @@ export const ProfileCardLayout: React.FC<ProfileCardLayoutProps> = observer(
 					data-flx="user.profile.profile-card.profile-card-layout.profile-card"
 				>
 					{children}
+					{cosmetics?.profileEffectId && (
+						<ProfileEffect
+							itemId={cosmetics.profileEffectId}
+							data-flx="user.profile.profile-card.profile-card-layout.profile-effect"
+						/>
+					)}
 				</div>
 			</div>
 		);
