@@ -18,6 +18,7 @@ export const S = {
 	defaultFont: 'Padrão',
 	effect: 'Efeito',
 	colors: 'Cores',
+	colorN: (n: number) => `Cor ${n}`,
 	addColor: 'Adicionar cor',
 	removeColor: 'Remover cor',
 	theme: 'Cores do tema',

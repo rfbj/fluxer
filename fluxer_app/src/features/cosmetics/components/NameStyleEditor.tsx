@@ -10,7 +10,8 @@ import type {DisplayNameStyles} from '@fluxer/schema/src/domains/user/CosmeticSc
 import {clsx} from 'clsx';
 
 const BUNDLED_FONTS = 12;
-const DEFAULT_COLOR = 0xffffff;
+// Each new color starts different from the previous ones, so a 2+ color effect is visible right away.
+const NEW_COLORS = [0xffffff, 0x5865f2, 0xeb459e, 0xfee75c] as const;
 
 interface NameStyleEditorProps {
 	value: DisplayNameStyles | null;
@@ -92,7 +93,7 @@ export function NameStyleEditor({value, onChange}: NameStyleEditorProps) {
 					{current.colors.map((color, index) => (
 						<div key={`${index}-${color}`} className={styles.colorItem} data-flx="cosmetics.name-style.color">
 							<ColorPickerField
-								label={`${S.colors} ${index + 1}`}
+								label={S.colorN(index + 1)}
 								value={color}
 								onChange={(next) => {
 									const colors = [...current.colors];
@@ -115,7 +116,7 @@ export function NameStyleEditor({value, onChange}: NameStyleEditorProps) {
 						<Button
 							variant="secondary"
 							small
-							onClick={() => set({colors: [...current.colors, DEFAULT_COLOR]})}
+							onClick={() => set({colors: [...current.colors, NEW_COLORS[current.colors.length] ?? 0xffffff]})}
 							data-flx="cosmetics.name-style.add-color"
 						>
 							{S.addColor}
