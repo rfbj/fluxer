@@ -8,7 +8,7 @@ import {
 	RELEASE_RENDERER_MEMORY_CHANNEL,
 	WINDOW_SHOWN_CHANGE_CHANNEL,
 } from '@electron/common/Constants';
-import {IS_OFFLINE_BUILD} from '@electron/common/OfflineBuild';
+import {ARE_UPDATES_DISABLED} from '@electron/common/OfflineBuild';
 import {readExactPlainRecord} from '@electron/common/PlainRecord';
 import type {
 	AppMetricsSnapshot,
@@ -473,7 +473,8 @@ const api: ElectronAPI = {
 	buildChannel: BUILD_CHANNEL,
 	localDevelopmentInstanceUrl: LOCAL_DEVELOPMENT_INSTANCE_URL,
 	capabilities: readDesktopCapabilityManifest(),
-	offlineBuild: IS_OFFLINE_BUILD,
+	// RFBJ fork: o renderer só usa offlineBuild para desligar o atualizador.
+	offlineBuild: ARE_UPDATES_DISABLED,
 	...createDesktopStoragePreloadAPI(ipcRenderer),
 	...createLocalAppPreloadAPI(ipcRenderer),
 	...createBrowserHandoffPreloadAPI(ipcRenderer),

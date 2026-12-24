@@ -3,7 +3,7 @@
 import {DESKTOP_APP_NAME} from '@electron/common/DesktopIdentity';
 import {errorMessage as describeError} from '@electron/common/ErrorMessage';
 import {createChildLogger} from '@electron/common/Logger';
-import {IS_OFFLINE_BUILD} from '@electron/common/OfflineBuild';
+import {ARE_UPDATES_DISABLED} from '@electron/common/OfflineBuild';
 import {
 	checkDesktopUpdateNow,
 	desktopUpdateReplacesShell,
@@ -127,11 +127,11 @@ async function offerDesktopUpdate(): Promise<void> {
 }
 
 export function canCheckForUpdatesFromShell(): boolean {
-	return !IS_OFFLINE_BUILD && !shouldDisableModuleUpdatesForLaunch();
+	return !ARE_UPDATES_DISABLED && !shouldDisableModuleUpdatesForLaunch();
 }
 
 export function checkForUpdatesFromShell(): Promise<void> {
-	if (IS_OFFLINE_BUILD) {
+	if (ARE_UPDATES_DISABLED) {
 		return Promise.resolve();
 	}
 	checking ??= runUpdateCheck()
@@ -156,7 +156,7 @@ export function startDesktopUpdateFromShell(): void {
 }
 
 export async function updateFromCommandLine(): Promise<void> {
-	if (IS_OFFLINE_BUILD) {
+	if (ARE_UPDATES_DISABLED) {
 		logger.info('The command line asked for an update, but this build is updated by its package manager');
 		return;
 	}
