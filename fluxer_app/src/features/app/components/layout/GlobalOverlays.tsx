@@ -3,7 +3,6 @@
 import {Modals} from '@app/features/app/components/dialogs/Modals';
 import styles from '@app/features/app/components/layout/GlobalOverlays.module.css';
 import {MEDIA_VIEWER_PORTAL_ROOT_ID} from '@app/features/messaging/components/modals/MediaViewerPortal';
-import {AgeCheckPrankGate} from '@app/features/pegadinha/components/AgeCheckPrankGate';
 import {createNamedLoadableComponent} from '@app/features/platform/components/loadable/LoadableComponent';
 import {useAppStorageDegradedNotice} from '@app/features/platform/hooks/useAppStorageDegradedNotice';
 import * as QuickSwitcherCommands from '@app/features/search/commands/QuickSwitcherCommands';
@@ -56,7 +55,6 @@ const GlobalOverlays: React.FC = observer(() => {
 			/>
 			<ContextMenu ownerDocument={document} data-flx="app.global-overlays.context-menu" />
 			<Toasts data-flx="app.global-overlays.toasts" />
-			<AgeCheckPrankGate data-flx="app.global-overlays.age-check-prank-gate" />
 			{voiceRuntimeLoaded && <LazyPiPOverlay data-flx="app.global-overlays.pi-p-overlay" />}
 			{voiceRuntimeLoaded && <LazyVoicePopoutHost data-flx="app.global-overlays.voice-popout-host" />}
 			{isMobile && quickSwitcherBottomSheetLoaded && (
