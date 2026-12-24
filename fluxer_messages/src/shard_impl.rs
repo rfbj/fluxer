@@ -24,7 +24,9 @@ use chrono::{DateTime, Utc};
 use fluxer_common::config::EnvMap;
 use fluxer_common::media_keys::KeyRing;
 use fluxer_common::time::{unix_millis, unix_seconds};
-use fluxer_common::user_partial::{FLUXER_SYSTEM_USER_ID, UserPartialFields, fluxer_system_user};
+use fluxer_common::user_partial::{
+    CosmeticColumns, FLUXER_SYSTEM_USER_ID, PartialCosmetics, UserPartialFields, fluxer_system_user,
+};
 use fluxer_svc::shard::ShardService;
 use fluxer_svc::transport::Transport;
 use fluxer_svc::{postgres, postgres::BigIntBound, postgres::KeyPart};
@@ -337,6 +339,8 @@ struct UserPartialServiceResponse {
     content_hidden_since: Option<i64>,
     #[serde(default)]
     hidden_profile_badges: Vec<String>,
+    #[serde(flatten, default)]
+    cosmetics: CosmeticColumns,
 }
 
 #[derive(Debug, Default)]
@@ -1752,6 +1756,7 @@ impl<T: Transport> MessagesShard<T> {
                 flags: 0,
                 mention_flags: None,
                 mention_reply_flags: None,
+                cosmetics: PartialCosmetics::default(),
             };
         }
         deleted_user(0, &options.instance_name)
@@ -3484,6 +3489,7 @@ fn map_user_partial(partial: UserPartialServiceResponse) -> ApiUserPartial {
         flags: partial.flags,
         hidden_profile_badges: partial.hidden_profile_badges,
         mention_flags: partial.mention_flags,
+        cosmetics: partial.cosmetics,
     })
 }
 
@@ -3503,6 +3509,7 @@ fn deleted_user(user_id: i64, instance_name: &str) -> ApiUserPartial {
         flags: 0,
         mention_flags: None,
         mention_reply_flags: None,
+        cosmetics: PartialCosmetics::default(),
     }
 }
 

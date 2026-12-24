@@ -891,6 +891,7 @@ mod tests {
             flags: 0,
             mention_flags: None,
             mention_reply_flags: None,
+            cosmetics: Default::default(),
         };
         ApiMessageResponse {
             id: "2".to_string(),
