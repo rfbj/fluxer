@@ -19,6 +19,7 @@ import {JobsAdminController} from '@app/api/admin/controllers/JobsAdminControlle
 import {LimitConfigAdminController} from '@app/api/admin/controllers/LimitConfigAdminController';
 import {MessageAdminController} from '@app/api/admin/controllers/MessageAdminController';
 import {PaymentDisputeAdminController} from '@app/api/admin/controllers/PaymentDisputeAdminController';
+import {ProfileImportAdminController} from '@app/api/admin/controllers/ProfileImportAdminController';
 import {ReportAdminController} from '@app/api/admin/controllers/ReportAdminController';
 import {SearchAdminController} from '@app/api/admin/controllers/SearchAdminController';
 import {SsoIdentityAdminController} from '@app/api/admin/controllers/SsoIdentityAdminController';
@@ -33,6 +34,7 @@ export function registerAdminControllers(app: HonoApp) {
 	AdminSsoAdminController(app);
 	ApplicationAdminController(app);
 	UserAdminController(app);
+	ProfileImportAdminController(app);
 	BadgeAdminController(app);
 	EnforcementAdminController(app);
 	PaymentDisputeAdminController(app);

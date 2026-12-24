@@ -83,10 +83,14 @@ LABEL app.fluxer.rebuilt="${ONLY}"
 # afetado (rust ou api) por `fluxerd ctl`; gateway e voz seguem conectados. A cópia da
 # imagem fica em /opt/fluxer/image para semear releases (scripts/hot-patch.sh).
 USER root
-RUN mkdir -p /opt/fluxer/image \
+# RAF-255 (PRD-001 F1.1): o binário Rust (`fluxer-server`) também vem da release ativa; um
+# patch dele reinicia só o processo `rust`.
+RUN mkdir -p /opt/fluxer/image/server \
     && mv /opt/fluxer/current/app /opt/fluxer/current/api /opt/fluxer/image/ \
+    && mv /opt/fluxer/current/bin/fluxer-server /opt/fluxer/image/server/fluxer-server \
     && ln -s /opt/fluxer/hot/current/app /opt/fluxer/current/app \
-    && ln -s /opt/fluxer/hot/current/api /opt/fluxer/current/api
+    && ln -s /opt/fluxer/hot/current/api /opt/fluxer/current/api \
+    && ln -s /opt/fluxer/hot/current/server/fluxer-server /opt/fluxer/current/bin/fluxer-server
 USER 65532:65532
 
 FROM scratch AS export
