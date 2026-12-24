@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import {profileCosmeticsToRow} from '@app/api/database/types/CosmeticTypes';
 import type {UserRow} from '@app/api/database/types/UserTypes';
 import type {GuildRepository} from '@app/api/guild/repositories/GuildRepository';
 import {contentModerationService} from '@app/api/infrastructure/ContentModerationService';
@@ -10,6 +11,7 @@ import {createLimitMatchContext} from '@app/api/limits/LimitMatchContextBuilder'
 import {profileSubstringBlocklistCache} from '@app/api/middleware/ProfileSubstringBlocklistCache';
 import {getCustomBadgeCatalog} from '@app/api/middleware/ServiceSingletons';
 import type {User} from '@app/api/models/User';
+import {hasCosmeticPatch} from '@app/api/user/cosmetics/CosmeticService';
 import {
 	dropUndefinedCustomBadgeKeys,
 	hiddenCustomBadgeIds,
@@ -82,6 +84,12 @@ export class UserAccountProfileService {
 		}
 		if (data.accent_color !== undefined) {
 			await this.processAccentColorUpdate({user, accentColor: data.accent_color, updates});
+		}
+		if (hasCosmeticPatch(data)) {
+			// Fork RFBJ (PRD-001 F1): the catalog checks every id; loaded on demand to keep module init acyclic.
+			const {getCosmeticService} = await import('@app/api/middleware/ServiceSingletons');
+			const cosmetics = await getCosmeticService().applyPatch(user, user.cosmetics, data);
+			Object.assign(updates, profileCosmeticsToRow(cosmetics));
 		}
 		if (data.timezone !== undefined) {
 			const nextTimezone = this.processTimezoneUpdate({user, timezone: data.timezone, updates});

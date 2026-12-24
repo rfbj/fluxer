@@ -32,6 +32,8 @@ pub type ReadyGuild {
 const partial_user_fields = [
   "id", "username", "discriminator", "global_name", "avatar", "avatar_color",
   "bot", "system", "flags", "mention_flags", "mention_reply_flags",
+  // Fork RFBJ (PRD-001 F1): profile cosmetics carried by partial users.
+  "avatar_decoration_id", "nameplate_id", "display_name_styles",
 ]
 
 pub fn available(
@@ -234,6 +236,10 @@ fn partial_fields(
     case key, restricted {
       "id", _ -> Ok(#(key, id_json))
       "global_name", True | "avatar", True -> Ok(#(key, raw_json.null()))
+      "avatar_decoration_id", True
+      | "nameplate_id", True
+      | "display_name_styles", True
+      -> Error(Nil)
       _, _ ->
         list.key_find(fields, key) |> result.map(fn(value) { #(key, value) })
     }

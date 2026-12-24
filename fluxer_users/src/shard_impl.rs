@@ -5,7 +5,7 @@ use crate::types::{ApiUserPartial, UserPartial, UserRequest, UserResponse};
 use chrono::{DateTime, Utc};
 use fluxer_common::time::unix_millis;
 use fluxer_common::user_flags::{AccountStanding, USER_FLAG_STAFF};
-use fluxer_common::user_partial::{FLUXER_SYSTEM_DISCRIMINATOR, FLUXER_SYSTEM_USER_ID};
+use fluxer_common::user_partial::{CosmeticColumns, FLUXER_SYSTEM_DISCRIMINATOR, FLUXER_SYSTEM_USER_ID};
 use fluxer_svc::shard::ShardService;
 use fluxer_svc::{postgres, postgres::KeyPart};
 use futures::stream::{self, StreamExt};
@@ -36,7 +36,9 @@ const PARTIAL_USER_COLUMNS: &str = "\
     avatar_hash, bot, system, flags, \
     banner_hash, banner_color, accent_color, avatar_color, \
     mention_flags, temp_banned_until, pending_deletion_at, deletion_reason_code, \
-    content_hidden_since, hidden_profile_badges";
+    content_hidden_since, hidden_profile_badges, \
+    avatar_decoration_id, nameplate_id, display_name_font, display_name_effect, \
+    display_name_color_1, display_name_color_2, display_name_color_3, display_name_color_4";
 const USER_BATCH_SIZE: usize = 128;
 const USER_BATCH_CONCURRENCY: usize = 8;
 const USER_CACHE_MIN_GENERATION_STRIPES: usize = 4096;
@@ -103,6 +105,8 @@ struct PartialUserDbRow {
     content_hidden_since: Option<i64>,
     #[serde(default)]
     hidden_profile_badges: Option<Vec<String>>,
+    #[serde(flatten, default)]
+    cosmetics: CosmeticColumns,
 }
 
 #[cfg(feature = "scylla")]
@@ -126,6 +130,14 @@ struct PartialUserScyllaRow {
     deletion_reason_code: Option<i32>,
     content_hidden_since: OptionalTimestamp,
     hidden_profile_badges: Option<Vec<String>>,
+    avatar_decoration_id: Option<i64>,
+    nameplate_id: Option<i64>,
+    display_name_font: Option<i32>,
+    display_name_effect: Option<i32>,
+    display_name_color_1: Option<i32>,
+    display_name_color_2: Option<i32>,
+    display_name_color_3: Option<i32>,
+    display_name_color_4: Option<i32>,
 }
 
 #[cfg(feature = "scylla")]
@@ -150,6 +162,16 @@ impl From<PartialUserScyllaRow> for PartialUserDbRow {
             deletion_reason_code: row.deletion_reason_code,
             content_hidden_since: optional_timestamp_millis(row.content_hidden_since),
             hidden_profile_badges: row.hidden_profile_badges,
+            cosmetics: CosmeticColumns {
+                avatar_decoration_id: row.avatar_decoration_id,
+                nameplate_id: row.nameplate_id,
+                display_name_font: row.display_name_font,
+                display_name_effect: row.display_name_effect,
+                display_name_color_1: row.display_name_color_1,
+                display_name_color_2: row.display_name_color_2,
+                display_name_color_3: row.display_name_color_3,
+                display_name_color_4: row.display_name_color_4,
+            },
         }
     }
 }
@@ -477,6 +499,7 @@ fn system_user_partial(instance_name: &str) -> UserPartial {
         mention_flags: None,
         content_hidden_since: None,
         hidden_profile_badges: Vec::new(),
+        cosmetics: CosmeticColumns::default(),
     }
 }
 
@@ -569,6 +592,7 @@ impl From<PartialUserDbRow> for UserPartial {
             mention_flags: row.mention_flags,
             content_hidden_since: row.content_hidden_since,
             hidden_profile_badges: row.hidden_profile_badges.unwrap_or_default(),
+            cosmetics: row.cosmetics,
         }
         .visible_to_others(&standing, unix_millis())
     }
@@ -598,6 +622,7 @@ mod tests {
             deletion_reason_code: None,
             content_hidden_since: None,
             hidden_profile_badges: None,
+            cosmetics: CosmeticColumns::default(),
         }
     }
 

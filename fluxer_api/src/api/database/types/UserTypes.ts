@@ -95,6 +95,18 @@ export interface UserRow {
 	email_bounced_provider?: string | null;
 	email_bounced_details?: string | null;
 	email_delivered_after_bounce_at?: Date | null;
+	// fork RFBJ (PRD-001 F1): profile cosmetics
+	avatar_decoration_id?: bigint | null;
+	profile_effect_id?: bigint | null;
+	nameplate_id?: bigint | null;
+	display_name_font?: number | null;
+	display_name_effect?: number | null;
+	display_name_color_1?: number | null;
+	display_name_color_2?: number | null;
+	display_name_color_3?: number | null;
+	display_name_color_4?: number | null;
+	theme_color_primary?: number | null;
+	theme_color_accent?: number | null;
 	version: number;
 }
 
@@ -170,6 +182,17 @@ export const USER_COLUMNS = [
 	'email_bounced_provider',
 	'email_bounced_details',
 	'email_delivered_after_bounce_at',
+	'avatar_decoration_id',
+	'profile_effect_id',
+	'nameplate_id',
+	'display_name_font',
+	'display_name_effect',
+	'display_name_color_1',
+	'display_name_color_2',
+	'display_name_color_3',
+	'display_name_color_4',
+	'theme_color_primary',
+	'theme_color_accent',
 	'version',
 ] as const satisfies ReadonlyArray<keyof UserRow>;
 export const EMPTY_USER_ROW: UserRow = {
@@ -244,6 +267,17 @@ export const EMPTY_USER_ROW: UserRow = {
 	email_bounced_provider: null,
 	email_bounced_details: null,
 	email_delivered_after_bounce_at: null,
+	avatar_decoration_id: null,
+	profile_effect_id: null,
+	nameplate_id: null,
+	display_name_font: null,
+	display_name_effect: null,
+	display_name_color_1: null,
+	display_name_color_2: null,
+	display_name_color_3: null,
+	display_name_color_4: null,
+	theme_color_primary: null,
+	theme_color_accent: null,
 	version: 1,
 };
 

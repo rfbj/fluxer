@@ -79,6 +79,8 @@ import {ReadStateService} from '@app/api/read_state/ReadStateService';
 import {ReportRepository} from '@app/api/report/ReportRepository';
 import {getGuildSearchService} from '@app/api/SearchFactory';
 import {ThemeService} from '@app/api/theme/ThemeService';
+import {CosmeticRepository} from '@app/api/user/cosmetics/CosmeticRepository';
+import {CosmeticService} from '@app/api/user/cosmetics/CosmeticService';
 import {EntranceSoundPlayService} from '@app/api/user/entrance_sound/EntranceSoundPlayService';
 import {EntranceSoundRepository} from '@app/api/user/entrance_sound/EntranceSoundRepository';
 import {EntranceSoundService} from '@app/api/user/entrance_sound/EntranceSoundService';
@@ -411,6 +413,9 @@ export const getAdminArchiveService = singleton(
 const getEntranceSoundRepository = singleton(() => new EntranceSoundRepository());
 export const getEntranceSoundService = singleton(
 	() => new EntranceSoundService(getEntranceSoundRepository(), getStorageService(), getMediaService()),
+);
+export const getCosmeticService = singleton(
+	() => new CosmeticService(new CosmeticRepository(), getStorageService(), getMediaService(), getAssetDeletionQueue()),
 );
 export const getSoundboardService = singleton(
 	() =>

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import {GuildMemberProfileFlags, GuildMemberProfileFlagsDescriptions} from '@fluxer/constants/src/GuildConstants';
+import {type DisplayNameStyles, PartialUserCosmeticFields} from '@fluxer/schema/src/domains/user/CosmeticSchemas';
 import {UserPartialResponse} from '@fluxer/schema/src/domains/user/UserResponseSchemas';
 import {
 	createBitflagInt32Type,
@@ -20,6 +21,7 @@ export const GuildMemberResponse = z.object({
 	avatar: z.string().nullish().describe('The hash of the member guild-specific avatar'),
 	banner: z.string().nullish().describe('The hash of the member guild-specific banner'),
 	accent_color: Int32Type.nullish().describe('The accent colour of the member guild profile as an integer'),
+	...PartialUserCosmeticFields,
 	roles: z.array(z.string()).max(250).describe('Array of role IDs the member has'),
 	joined_at: z.iso.datetime().describe('ISO8601 timestamp of when the user joined the guild'),
 	mute: z.boolean().describe('Whether the member is muted in voice channels'),
@@ -62,6 +64,9 @@ export interface GuildMemberData {
 	readonly avatar?: string | null;
 	readonly banner?: string | null;
 	readonly accent_color?: number | null;
+	readonly avatar_decoration_id?: string;
+	readonly nameplate_id?: string;
+	readonly display_name_styles?: DisplayNameStyles;
 	readonly roles: ReadonlyArray<string>;
 	readonly joined_at: string;
 	readonly mute?: boolean;

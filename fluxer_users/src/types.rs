@@ -6,7 +6,7 @@ use fluxer_common::user_flags::AccountStanding;
 use fluxer_common::user_flags::USER_FLAG_STAFF;
 pub use fluxer_common::user_partial::ApiUserPartial;
 use fluxer_common::user_partial::{
-    FLUXER_SYSTEM_USER_ID, UserPartialFields, default_instance_name,
+    CosmeticColumns, FLUXER_SYSTEM_USER_ID, UserPartialFields, default_instance_name,
 };
 use serde::{Deserialize, Deserializer, Serialize};
 
@@ -56,6 +56,8 @@ pub struct UserPartial {
     pub content_hidden_since: Option<i64>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub hidden_profile_badges: Vec<String>,
+    #[serde(flatten, default)]
+    pub cosmetics: CosmeticColumns,
 }
 
 impl UserPartial {
@@ -73,6 +75,7 @@ impl UserPartial {
             banner_color: None,
             accent_color: None,
             avatar_color: None,
+            cosmetics: CosmeticColumns::default(),
             ..self
         }
     }
@@ -90,6 +93,7 @@ impl UserPartial {
             flags: self.flags,
             hidden_profile_badges: self.hidden_profile_badges.clone(),
             mention_flags: self.mention_flags,
+            cosmetics: self.cosmetics.clone(),
         })
     }
 }
@@ -133,6 +137,7 @@ mod tests {
             mention_flags: Some(0),
             content_hidden_since: None,
             hidden_profile_badges: Vec::new(),
+            cosmetics: CosmeticColumns::default(),
         }
     }
 

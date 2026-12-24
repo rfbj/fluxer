@@ -11,6 +11,7 @@ import type {
 	UserID,
 	VanityURLCode,
 } from '@app/api/BrandedTypes';
+import {PROFILE_COSMETIC_COLUMNS, type ProfileCosmeticRowFields} from '@app/api/database/types/CosmeticTypes';
 import type {AuditLogActionType} from '@fluxer/constants/src/AuditLogActionType';
 import type {GuildSplashCardAlignmentValue} from '@fluxer/constants/src/GuildConstants';
 import type {MentionReplyPreference} from '@fluxer/constants/src/UserConstants';
@@ -114,7 +115,7 @@ export const GUILD_COLUMNS = [
 	'version',
 ] as const satisfies ReadonlyArray<keyof GuildRow>;
 
-export interface GuildMemberRow {
+export interface GuildMemberRow extends ProfileCosmeticRowFields {
 	guild_id: GuildID;
 	user_id: UserID;
 	joined_at: Date;
@@ -160,6 +161,7 @@ export const GUILD_MEMBER_COLUMNS = [
 	'profile_flags',
 	'mention_flags',
 	'version',
+	...PROFILE_COSMETIC_COLUMNS,
 ] as const satisfies ReadonlyArray<keyof GuildMemberRow>;
 
 export interface GuildAuditLogRow {

@@ -840,6 +840,10 @@ export const ERROR_I18N_MESSAGES = {
 	'entrance_sounds.name_length_invalid': 'Entrance sound names must be between 1 and {max, number} characters.',
 	'entrance_sounds.not_found': 'Entrance sound not found.',
 	'entrance_sounds.invalid_scope': 'Invalid entrance sound scope.',
+	'cosmetics.not_found': 'This cosmetic does not exist or you cannot use it.',
+	'cosmetics.quota_reached': "You can't upload more than {max, number} cosmetics.",
+	'cosmetics.invalid_dimensions': 'This cosmetic must be exactly {width, number}×{height, number} pixels.',
+	'cosmetics.kind_mismatch': 'This cosmetic cannot be used in this slot.',
 } as const;
 
 export type ErrorI18nCatalog = typeof ERROR_I18N_MESSAGES;

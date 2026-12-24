@@ -22,6 +22,11 @@ import {AccountTierSchema, AccountVerificationNeedSchema} from '@fluxer/schema/s
 import {ConnectionResponse} from '@fluxer/schema/src/domains/connection/ConnectionSchemas';
 import {GuildMemberResponse} from '@fluxer/schema/src/domains/guild/GuildMemberSchemas';
 import {MessageResponseSchema} from '@fluxer/schema/src/domains/message/MessageResponseSchemas';
+import {
+	type DisplayNameStyles,
+	PartialUserCosmeticFields,
+	ProfileCosmeticFields,
+} from '@fluxer/schema/src/domains/user/CosmeticSchemas';
 import {ProfileBadgeListResponse} from '@fluxer/schema/src/domains/user/ProfileBadgeSchemas';
 import {LocaleSchema, RegionalFormatSchema} from '@fluxer/schema/src/primitives/LocaleSchema';
 import {
@@ -76,6 +81,7 @@ export const UserPartialResponse = z.object({
 		MentionReplyPreferencesSchema,
 		"The user's full account-wide reply mention preference bitfield. Omitted when the user has no preference set (treated as NO_PREFERENCE).",
 	).optional(),
+	...PartialUserCosmeticFields,
 });
 
 export type UserPartialResponse = z.infer<typeof UserPartialResponse>;
@@ -93,6 +99,8 @@ export const UserPrivateResponse = UserPartialResponse.extend({
 	bio: z.string().nullable().describe('The user biography text'),
 	pronouns: z.string().nullable().describe('The preferred pronouns of the user'),
 	accent_color: Int32Type.nullable().describe('The user-selected accent color as an integer'),
+	profile_effect_id: ProfileCosmeticFields.profile_effect_id,
+	theme_colors: ProfileCosmeticFields.theme_colors,
 	timezone: z.string().nullable().optional().describe('The IANA timezone identifier saved by the user'),
 	timezone_privacy_flags: createBitflagInt32Type(
 		ProfileFieldPrivacyFlags,
@@ -355,6 +363,12 @@ export interface UserProfileResponse {
 	banner: string | null;
 	banner_color?: number | null;
 	accent_color: number | null;
+	// fork RFBJ (PRD-001 F1)
+	avatar_decoration_id?: string | null;
+	profile_effect_id?: string | null;
+	nameplate_id?: string | null;
+	display_name_styles?: DisplayNameStyles | null;
+	theme_colors?: Array<number> | null;
 }
 
 export const CustomStatusResponse = z.object({
@@ -564,6 +578,9 @@ export interface UserPartial {
 	readonly flags: number;
 	readonly mention_flags?: LegacyMentionReplyPreference;
 	readonly mention_reply_flags?: MentionReplyPreference;
+	readonly avatar_decoration_id?: string | null;
+	readonly nameplate_id?: string | null;
+	readonly display_name_styles?: DisplayNameStyles | null;
 }
 
 export interface UserPrivate extends UserPartial, UserProfile {
@@ -672,6 +689,7 @@ const UserProfileDataResponse = z.object({
 	banner: z.string().nullable().describe('Hash of the profile banner image'),
 	banner_color: Int32Type.nullable().optional().describe('Default banner color if no custom banner'),
 	accent_color: Int32Type.nullable().describe('User-selected accent color'),
+	...ProfileCosmeticFields,
 });
 
 const GuildMemberProfileDataResponse = z
@@ -680,6 +698,7 @@ const GuildMemberProfileDataResponse = z
 		pronouns: z.string().nullable().describe('Guild-specific pronouns'),
 		banner: z.string().nullable().describe('Hash of the guild-specific banner image'),
 		accent_color: Int32Type.nullable().describe('Guild-specific accent color'),
+		...ProfileCosmeticFields,
 	})
 	.nullable()
 	.optional();

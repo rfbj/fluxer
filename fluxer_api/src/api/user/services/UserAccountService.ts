@@ -214,6 +214,31 @@ export class UserAccountService {
 		return {user: updatedUser, authSessionReplacement};
 	}
 
+	/**
+	 * Fork RFBJ (PRD-001 F1): applies profile fields on behalf of a user, for the admin profile import.
+	 * Same profile path as `update`, without the security fields, sudo or session handling.
+	 */
+	async importProfile(user: User, data: UserUpdateRequest): Promise<User> {
+		const profileResult = await this.profileService.processProfileUpdates({user, data});
+		const updates = {...profileResult.updates};
+		if (data.global_name !== undefined) {
+			updates.global_name = data.global_name?.trim() || null;
+		}
+		let updatedUser: User;
+		try {
+			updatedUser = await this.userAccountRepository.patchUpsert(user.id, updates, user.toRow());
+		} catch (error) {
+			await this.profileService.rollbackAssetUploads(profileResult);
+			throw error;
+		}
+		await this.profileService.commitAssetChanges(profileResult);
+		await propagateUserUpdate(this.userUpdateDeps, user, updatedUser, {continueAfterDispatchFailure: true});
+		if (user.globalName !== updatedUser.globalName) {
+			void this.reindexGuildMembersForUser(updatedUser);
+		}
+		return updatedUser;
+	}
+
 	private async reindexGuildMembersForUser(updatedUser: User): Promise<void> {
 		try {
 			const guildIds = await this.userAccountRepository.getUserGuildIds(updatedUser.id);

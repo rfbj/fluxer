@@ -22,6 +22,7 @@ import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
 import {SudoVerificationSchema} from '@fluxer/schema/src/domains/auth/AuthSchemas';
 import {GuildFeatureSchema} from '@fluxer/schema/src/domains/guild/GuildResponseSchemas';
 import {TemplateSerializedGuild} from '@fluxer/schema/src/domains/guild/GuildTemplateSchemas';
+import {ProfileCosmeticsUpdateFields} from '@fluxer/schema/src/domains/user/CosmeticSchemas';
 import {VanityURLCodeType} from '@fluxer/schema/src/primitives/ChannelValidators';
 import {UnicodeRoleEmojiType} from '@fluxer/schema/src/primitives/EmojiValidators';
 import {createBase64ImageType} from '@fluxer/schema/src/primitives/FileValidators';
@@ -178,7 +179,10 @@ export const GuildMemberUpdateRequest = z.object({
 
 export type GuildMemberUpdateRequest = z.infer<typeof GuildMemberUpdateRequest>;
 
-export const MyGuildMemberUpdateRequest = GuildMemberUpdateRequest.omit({roles: true}).partial();
+export const MyGuildMemberUpdateRequest = GuildMemberUpdateRequest.omit({roles: true})
+	.partial()
+	// fork RFBJ (PRD-001 F1/D2): per-server cosmetics, only on the member's own profile
+	.extend(ProfileCosmeticsUpdateFields);
 
 export type MyGuildMemberUpdateRequest = z.infer<typeof MyGuildMemberUpdateRequest>;
 
