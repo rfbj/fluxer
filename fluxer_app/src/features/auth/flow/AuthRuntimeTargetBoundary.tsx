@@ -177,7 +177,7 @@ async function resolveDesktopAuthRuntime(signal: AbortSignal): Promise<RuntimeCo
 	if (api === undefined) {
 		throw new DesktopAuthRuntimeUnavailableError();
 	}
-	const initialInput = await api.initialInput();
+	const initialInput = (await api.initialInput()) ?? (import.meta.env.FLUXER_DESKTOP_DEFAULT_INSTANCE || null);
 	signal.throwIfAborted();
 	if (initialInput === null) {
 		return null;
