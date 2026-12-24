@@ -1,82 +1,123 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // RFBJ fork: a bruxa possuída do fim da falsa verificação de idade (SVG desenhado aqui, sem imagem externa).
+// Cores literais de propósito: é ilustração, não tema da interface.
 
 import styles from '@app/features/pegadinha/components/AgeCheckPrank.module.css';
 import type React from 'react';
 
+/** Fios de cabelo selvagem em leque ao redor da cabeça (coordenadas fixas para não piscar). */
+const HAIR_STRANDS = Array.from({length: 34}, (_, i) => {
+	const a = Math.PI * (0.92 + (i / 33) * 1.16);
+	const r1 = 120;
+	const r2 = 230 + ((i * 53) % 70);
+	const bend = ((i * 37) % 60) - 30;
+	const x1 = 200 + Math.cos(a) * r1;
+	const y1 = 250 + Math.sin(a) * r1 * 1.1;
+	const x2 = 200 + Math.cos(a) * r2;
+	const y2 = 250 + Math.sin(a) * r2 * 1.1;
+	return `M${x1.toFixed(0)} ${y1.toFixed(0)} Q${(x1 + x2) / 2 + bend} ${(y1 + y2) / 2 - bend} ${x2.toFixed(0)} ${y2.toFixed(0)}`;
+});
+
+const EYE_VEINS = [
+	'M-26 0 L-14 -4 L-8 2',
+	'M-24 -8 L-12 -6',
+	'M26 2 L14 -2 L9 4',
+	'M22 -9 L11 -5',
+	'M-20 10 L-9 6',
+	'M20 11 L10 7',
+];
+
+const PossessedEye: React.FC<{cx: number; cy: number}> = ({cx, cy}) => (
+	<g transform={`translate(${cx} ${cy})`}>
+		<ellipse rx="46" ry="38" fill="#000" />
+		<ellipse className={styles.witchEye} rx="30" ry="21" fill="#f3efd9" />
+		{EYE_VEINS.map((d) => (
+			<path key={d} d={d} stroke="#b3001b" strokeWidth="1.6" fill="none" />
+		))}
+		<ellipse cy="-17" rx="9" ry="4" fill="#5a0010" opacity="0.8" />
+	</g>
+);
+
 export const PossessedWitch: React.FC = () => (
-	<svg className={styles.witch} viewBox="0 0 400 480" role="img" aria-label="Bruxa possuída gritando">
+	<svg className={styles.witch} viewBox="0 0 400 520" role="img" aria-label="Bruxa possuída gritando">
 		<defs>
-			<radialGradient id="rfbj-witch-skin" cx="50%" cy="45%" r="60%">
-				<stop offset="0%" stopColor="#b9c9a0" />
-				<stop offset="70%" stopColor="#6f8455" />
-				<stop offset="100%" stopColor="#2c3a22" />
+			<radialGradient id="rfbj-witch-skin" cx="50%" cy="38%" r="65%">
+				<stop offset="0%" stopColor="#c9cdb6" />
+				<stop offset="55%" stopColor="#8b9178" />
+				<stop offset="100%" stopColor="#262a1c" />
 			</radialGradient>
-			<radialGradient id="rfbj-witch-eye" cx="50%" cy="50%" r="50%">
-				<stop offset="0%" stopColor="#fff6c2" />
-				<stop offset="35%" stopColor="#ff2a00" />
-				<stop offset="100%" stopColor="#3a0000" />
+			<radialGradient id="rfbj-witch-mouth" cx="50%" cy="40%" r="60%">
+				<stop offset="0%" stopColor="#000" />
+				<stop offset="100%" stopColor="#3b0006" />
 			</radialGradient>
-			<filter id="rfbj-witch-glow" x="-50%" y="-50%" width="200%" height="200%">
-				<feGaussianBlur stdDeviation="6" result="blur" />
-				<feMerge>
-					<feMergeNode in="blur" />
-					<feMergeNode in="SourceGraphic" />
-				</feMerge>
+			<filter id="rfbj-witch-rough">
+				<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="noise" />
+				<feDisplacementMap in="SourceGraphic" in2="noise" scale="5" />
 			</filter>
 		</defs>
-		{/* cabelo selvagem */}
+		{/* cabelo selvagem atrás da cabeça */}
+		<g stroke="#070707" strokeLinecap="round" fill="none">
+			{HAIR_STRANDS.map((d, i) => (
+				<path key={d} d={d} strokeWidth={i % 3 === 0 ? 9 : 5} />
+			))}
+		</g>
+		<path d="M60 520 C40 400 50 280 95 190 L305 190 C350 280 360 400 340 520 Z" fill="#0b0b0b" />
+		{/* rosto cadavérico, mais estreito embaixo */}
 		<path
-			d="M40 470 C10 330 30 200 90 150 C60 230 70 320 60 470 Z M360 470 C390 330 370 200 310 150 C340 230 330 320 340 470 Z"
-			fill="#0d0d0d"
-		/>
-		<path
-			d="M70 200 C40 260 20 330 35 420 M330 200 C360 260 380 330 365 420"
-			stroke="#1d1d1d"
-			strokeWidth="14"
-			fill="none"
-		/>
-		{/* rosto */}
-		<path
-			d="M200 110 C290 110 330 190 325 270 C320 360 270 430 200 440 C130 430 80 360 75 270 C70 190 110 110 200 110 Z"
+			filter="url(#rfbj-witch-rough)"
+			d="M200 105 C292 105 330 180 322 262 C316 330 290 372 262 404 C240 430 222 470 200 476 C178 470 160 430 138 404 C110 372 84 330 78 262 C70 180 108 105 200 105 Z"
 			fill="url(#rfbj-witch-skin)"
 		/>
-		{/* verruga e rugas */}
-		<circle cx="262" cy="300" r="9" fill="#4d5c39" />
+		{/* maçãs do rosto fundas e rachaduras */}
 		<path
-			d="M120 230 Q150 215 175 232 M225 232 Q250 215 280 230 M130 330 Q150 345 160 335 M240 335 Q250 345 270 330"
-			stroke="#2c3a22"
-			strokeWidth="4"
+			d="M96 300 C120 330 140 340 150 372 M304 300 C280 330 260 340 250 372"
+			stroke="#3a3f2b"
+			strokeWidth="10"
 			fill="none"
+			opacity="0.55"
 		/>
-		{/* olhos em brasa */}
-		<g filter="url(#rfbj-witch-glow)">
-			<ellipse cx="152" cy="255" rx="30" ry="22" fill="#050505" />
-			<ellipse cx="248" cy="255" rx="30" ry="22" fill="#050505" />
-			<circle className={styles.witchEye} cx="152" cy="255" r="13" fill="url(#rfbj-witch-eye)" />
-			<circle className={styles.witchEye} cx="248" cy="255" r="13" fill="url(#rfbj-witch-eye)" />
+		<g stroke="#2b1236" strokeWidth="2.2" fill="none" opacity="0.85">
+			<path d="M200 112 L194 140 L204 160 L196 186" />
+			<path d="M132 150 L150 172 L144 196 L160 214" />
+			<path d="M272 156 L256 176 L264 198 L250 220" />
+			<path d="M110 286 L130 300 L124 320" />
+			<path d="M292 290 L272 302 L280 324" />
 		</g>
-		{/* nariz torto */}
+		{/* sobrancelhas franzidas */}
+		<path d="M100 214 L180 246 M300 214 L220 246" stroke="#121212" strokeWidth="12" strokeLinecap="round" />
+		{/* olhos revirados */}
+		<PossessedEye cx={146} cy={272} />
+		<PossessedEye cx={254} cy={272} />
+		{/* nariz em gancho */}
 		<path
-			d="M200 260 C215 300 240 320 214 330 C205 332 196 326 194 320"
-			stroke="#3d4d2c"
+			d="M200 270 C214 312 236 336 216 350 C206 356 194 350 192 342"
+			stroke="#3f4630"
 			strokeWidth="6"
-			fill="#7d935f"
+			fill="#8d937a"
 		/>
-		{/* boca escancarada */}
+		{/* boca escancarada até o queixo */}
 		<path
 			className={styles.witchMouth}
-			d="M140 355 C160 340 240 340 260 355 C268 410 232 440 200 440 C168 440 132 410 140 355 Z"
-			fill="#160000"
+			d="M140 370 C162 356 238 356 260 370 C272 420 240 468 200 470 C160 468 128 420 140 370 Z"
+			fill="url(#rfbj-witch-mouth)"
 		/>
 		<path
-			d="M150 356 L160 378 L170 352 L182 382 L194 348 L206 384 L218 348 L230 380 L242 352 L252 372 L258 356"
-			fill="#e6dfc4"
+			d="M146 372 L156 398 L166 368 L178 404 L190 366 L200 410 L210 366 L222 404 L234 368 L244 398 L254 372"
+			fill="#d8cfa6"
 		/>
-		<path d="M162 428 L172 408 L184 432 L196 404 L208 434 L220 406 L232 428" fill="#d6cfa8" />
-		{/* chapéu pontudo */}
-		<path d="M30 150 C120 120 280 120 370 150 C300 160 100 160 30 150 Z" fill="#141414" />
-		<path d="M110 145 C150 90 170 40 250 0 C230 50 270 100 290 145 Z" fill="#1b1b1b" />
-		<rect x="118" y="122" width="168" height="18" rx="3" fill="#5b1a7a" />
+		<path d="M164 458 L174 432 L186 462 L198 428 L210 462 L222 432 L234 456" fill="#bfb68a" />
+		{/* baba escorrendo */}
+		<path
+			d="M178 468 C178 490 172 505 176 518 M226 466 C228 486 232 498 228 512"
+			stroke="#a7b8a0"
+			strokeWidth="4"
+			fill="none"
+			opacity="0.7"
+		/>
+		{/* chapéu rasgado */}
+		<path d="M22 172 C120 140 280 140 378 172 C300 186 100 186 22 172 Z" fill="#0f0f0f" />
+		<path d="M104 166 C140 110 160 52 262 0 C232 60 270 112 296 166 Z" fill="#161616" />
+		<path d="M150 120 L166 132 L158 146" stroke="#2c2c2c" strokeWidth="3" fill="none" />
+		<rect x="110" y="142" width="182" height="16" rx="2" fill="#3c0d4f" />
 	</svg>
 );

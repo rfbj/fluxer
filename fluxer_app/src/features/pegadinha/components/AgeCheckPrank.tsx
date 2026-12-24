@@ -18,6 +18,8 @@ const SCAN_MAX_MS = 5000;
 const SCAN_MIN_MS = 1800;
 const HAIR_MS = 3800;
 const WITCH_MS = 2900;
+/** Fração da altura do vídeo acrescentada acima da imagem para caber o cabelo alto. */
+const HEADROOM = 0.3;
 
 const HAIR_LABELS = [
 	'Análise capilar 1/3 — estilo punk detectado',
@@ -36,6 +38,7 @@ export const AgeCheckPrank: React.FC<Props> = ({userId, onClose}) => {
 	const phaseRef = useRef<Phase>('intro');
 	const videoRef = useRef<HTMLVideoElement>(null);
 	const canvasRef = useRef<HTMLCanvasElement>(null);
+	const hairCanvasRef = useRef<HTMLCanvasElement>(document.createElement('canvas'));
 	const streamRef = useRef<MediaStream | null>(null);
 	const trackerRef = useRef<HeadTracker | null>(null);
 	const screamRef = useRef(new WitchScream());
@@ -122,20 +125,31 @@ export const AgeCheckPrank: React.FC<Props> = ({userId, onClose}) => {
 			const canvas = canvasRef.current;
 			const tracker = trackerRef.current;
 			if (video == null || canvas == null || tracker == null || video.videoWidth === 0) return;
-			if (canvas.width !== video.videoWidth) canvas.width = video.videoWidth;
-			if (canvas.height !== video.videoHeight) canvas.height = video.videoHeight;
+			// espaço acima da cabeça para o moicano não sair cortado; preenchido esticando a 1ª linha do vídeo
+			const vw = video.videoWidth;
+			const vh = video.videoHeight;
+			const pad = Math.round(vh * HEADROOM);
+			if (canvas.width !== vw) canvas.width = vw;
+			if (canvas.height !== vh + pad) canvas.height = vh + pad;
+			const hairCanvas = hairCanvasRef.current;
+			if (hairCanvas.width !== canvas.width) hairCanvas.width = canvas.width;
+			if (hairCanvas.height !== canvas.height) hairCanvas.height = canvas.height;
 			const ctx = canvas.getContext('2d');
-			if (ctx == null) return;
-			const head = tracker.track(video);
+			const hairCtx = hairCanvas.getContext('2d');
+			if (ctx == null || hairCtx == null) return;
+			ctx.drawImage(video, 0, 0, vw, 2, 0, 0, vw, pad);
+			ctx.drawImage(video, 0, pad, vw, vh);
+			const raw = tracker.track(video);
+			const head = {...raw, top: raw.top + pad};
 			const current = phaseRef.current;
 			if (current === 'scan') {
-				ctx.clearRect(0, 0, canvas.width, canvas.height);
 				ctx.strokeStyle = head.found ? 'rgba(87, 242, 135, 0.9)' : 'rgba(255, 255, 255, 0.6)';
 				ctx.lineWidth = 3;
 				ctx.setLineDash([12, 8]);
 				ctx.strokeRect(head.cx - head.width * 0.7, head.top - head.width * 0.1, head.width * 1.4, head.width * 1.6);
 			} else if (current === 'hair0' || current === 'hair1' || current === 'hair2') {
-				drawHair(ctx, HAIR_STYLES[Number(current.slice(4))], head, t);
+				drawHair(hairCtx, HAIR_STYLES[Number(current.slice(4))], head, t);
+				ctx.drawImage(hairCanvas, 0, 0);
 			}
 		};
 		frame = requestAnimationFrame(loop);
@@ -221,7 +235,7 @@ export const AgeCheckPrank: React.FC<Props> = ({userId, onClose}) => {
 							</>
 						) : null}
 						<div className={showCamera ? styles.camera : styles.cameraHidden}>
-							<video ref={videoRef} className={styles.video} muted playsInline />
+							<video ref={videoRef} className={styles.source} muted playsInline />
 							<canvas ref={canvasRef} className={styles.overlay} />
 							<div className={styles.scanline} />
 						</div>

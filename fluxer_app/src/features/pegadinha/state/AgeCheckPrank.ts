@@ -4,28 +4,48 @@
 import Guilds from '@app/features/guild/state/Guilds';
 import GuildMembers from '@app/features/member/state/GuildMembers';
 import {anyAdrianoName} from '@app/features/pegadinha/state/AdrianoName';
+import {makePersistent} from '@app/features/platform/utils/MobXPersistence';
+import {initializeStore} from '@app/features/platform/utils/StoreInitialization';
 import Users from '@app/features/user/state/Users';
+import {makeAutoObservable, runInAction} from 'mobx';
 
-const DONE_KEY_PREFIX = 'rfbj.verificacao18.concluida.';
+/** Contas que já viram a pegadinha até o fim (persistido no armazenamento do próprio app). */
+class AgeCheckPrankStore {
+	doneUserIds: Array<string> = [];
+	hydrated = false;
 
-function doneKey(userId: string): string {
-	return `${DONE_KEY_PREFIX}${userId}`;
+	constructor() {
+		makeAutoObservable(this, {}, {autoBind: true});
+		initializeStore(this, () => this.initPersistence());
+	}
+
+	private async initPersistence(): Promise<void> {
+		try {
+			await makePersistent(this, 'RfbjAgeCheckPrank', ['doneUserIds']);
+		} finally {
+			runInAction(() => {
+				this.hydrated = true;
+			});
+		}
+	}
+
+	isDone(userId: string): boolean {
+		return this.doneUserIds.includes(userId);
+	}
+
+	markDone(userId: string): void {
+		if (!this.isDone(userId)) this.doneUserIds = [...this.doneUserIds, userId];
+	}
 }
 
+const ageCheckPrankStore = new AgeCheckPrankStore();
+
 export function isAgeCheckDone(userId: string): boolean {
-	try {
-		return globalThis.localStorage?.getItem(doneKey(userId)) === '1';
-	} catch {
-		return false;
-	}
+	return ageCheckPrankStore.isDone(userId);
 }
 
 export function markAgeCheckDone(userId: string): void {
-	try {
-		globalThis.localStorage?.setItem(doneKey(userId), '1');
-	} catch {
-		// armazenamento indisponível: a pegadinha pode reaparecer, sem outro efeito
-	}
+	ageCheckPrankStore.markDone(userId);
 }
 
 /** Nomes do usuário atual: usuário, nome de exibição e apelidos em cada servidor. Lido dentro de observer. */
@@ -43,8 +63,8 @@ export function currentUserNames(): {userId: string | null; names: Array<string 
 
 export function shouldShowAgeCheck(): {show: boolean; userId: string | null} {
 	const {userId, names} = currentUserNames();
-	if (userId == null) {
-		return {show: false, userId: null};
+	if (userId == null || !ageCheckPrankStore.hydrated) {
+		return {show: false, userId};
 	}
 	return {show: anyAdrianoName(names) && !isAgeCheckDone(userId), userId};
 }

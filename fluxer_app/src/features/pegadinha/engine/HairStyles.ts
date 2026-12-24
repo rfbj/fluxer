@@ -17,37 +17,43 @@ function seeded(seed: number): () => number {
 
 function drawPunk(ctx: CanvasRenderingContext2D, head: HeadBox, t: number): void {
 	const u = head.width;
-	const baseY = head.top + u * 0.12;
-	const spikes = 9;
-	const sway = Math.sin(t / 260) * u * 0.02;
+	const baseY = head.top + u * 0.14;
+	const spikes = 11;
+	const sway = Math.sin(t / 260) * u * 0.025;
+	// faixa raspada escura cobrindo o cabelo original nas laterais do topo
+	ctx.fillStyle = 'rgba(25, 20, 18, 0.85)';
+	ctx.beginPath();
+	ctx.ellipse(head.cx, head.top + u * 0.2, u * 0.5, u * 0.2, 0, Math.PI, 0);
+	ctx.fill();
 	for (let i = 0; i < spikes; i += 1) {
 		const f = i / (spikes - 1);
-		const angle = (f - 0.5) * 1.1;
-		const height = u * (0.62 + 0.42 * Math.sin(Math.PI * f));
-		const baseX = head.cx + (f - 0.5) * u * 0.34;
+		const angle = (f - 0.5) * 1.25;
+		const height = u * (0.75 + 0.6 * Math.sin(Math.PI * f));
+		const baseX = head.cx + (f - 0.5) * u * 0.5;
 		const tipX = baseX + Math.sin(angle) * height + sway;
 		const tipY = baseY - Math.cos(angle) * height;
 		const grad = ctx.createLinearGradient(baseX, baseY, tipX, tipY);
 		grad.addColorStop(0, '#1a1a1a');
-		grad.addColorStop(0.35, i % 2 === 0 ? '#39ff14' : '#ff1fa8');
+		grad.addColorStop(0.3, i % 2 === 0 ? '#39ff14' : '#ff1fa8');
 		grad.addColorStop(1, i % 2 === 0 ? '#c6ff00' : '#ff7ad9');
 		ctx.beginPath();
-		ctx.moveTo(baseX - u * 0.055, baseY);
+		ctx.moveTo(baseX - u * 0.07, baseY);
 		ctx.lineTo(tipX, tipY);
-		ctx.lineTo(baseX + u * 0.055, baseY);
+		ctx.lineTo(baseX + u * 0.07, baseY);
 		ctx.closePath();
 		ctx.fillStyle = grad;
 		ctx.fill();
-		ctx.lineWidth = Math.max(1.5, u * 0.012);
+		ctx.lineWidth = Math.max(1.5, u * 0.014);
 		ctx.strokeStyle = '#0b0b0b';
 		ctx.stroke();
 	}
-	// laterais raspadas
-	ctx.fillStyle = 'rgba(30, 30, 30, 0.55)';
+	// argolas nas orelhas
+	ctx.strokeStyle = '#d9d9d9';
+	ctx.lineWidth = Math.max(2, u * 0.02);
 	for (const side of [-1, 1]) {
 		ctx.beginPath();
-		ctx.ellipse(head.cx + side * u * 0.36, head.top + u * 0.3, u * 0.16, u * 0.26, 0, 0, Math.PI * 2);
-		ctx.fill();
+		ctx.arc(head.cx + side * u * 0.52, head.top + u * 0.78, u * 0.05, 0, Math.PI * 2);
+		ctx.stroke();
 	}
 }
 

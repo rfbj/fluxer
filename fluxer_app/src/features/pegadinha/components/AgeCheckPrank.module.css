@@ -95,18 +95,19 @@
 	pointer-events: none;
 }
 
-.video,
+.source {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	opacity: 0;
+	pointer-events: none;
+}
+
 .overlay {
 	display: block;
 	inline-size: 100%;
 	block-size: auto;
 	transform: scaleX(-1);
-}
-
-.overlay {
-	position: absolute;
-	inset: 0;
-	block-size: 100%;
 }
 
 .scanline {
