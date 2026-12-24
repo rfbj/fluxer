@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import {Nameplate, nameplateHostClassName} from '@app/features/cosmetics/components/Nameplate';
 import {Routes} from '@app/app/Routes';
 import Accessibility, {DMMessagePreviewMode} from '@app/features/accessibility/state/Accessibility';
 import {LongPressable} from '@app/features/app/components/LongPressable';
@@ -17,6 +16,7 @@ import {buildMobileMenuGroups} from '@app/features/channel/components/direct_mes
 import {useDMListItemHandlers} from '@app/features/channel/components/direct_message/useDMListItemHandlers';
 import type {Channel} from '@app/features/channel/models/Channel';
 import * as ChannelUtils from '@app/features/channel/utils/ChannelUtils';
+import {Nameplate, nameplateHostClassName} from '@app/features/cosmetics/components/Nameplate';
 import {locationTabLinkProps} from '@app/features/desktop_tabs/utils/OpenInLocationTab';
 import {useLeaveGroup} from '@app/features/guild/hooks/useLeaveGroup';
 import Guilds from '@app/features/guild/state/Guilds';
@@ -530,9 +530,7 @@ const ResolvedDMListItem = observer(function ResolvedDMListItem({
 				}}
 				data-flx="channel.direct-message.dm-list-item.dm-item-selected.navigate-to"
 			>
-				{dmNameplateId && (
-					<Nameplate itemId={dmNameplateId} data-flx="channel.direct-message.dm-list-item.nameplate" />
-				)}
+				{dmNameplateId && <Nameplate itemId={dmNameplateId} data-flx="channel.direct-message.dm-list-item.nameplate" />}
 				<AnimatePresence data-flx="channel.direct-message.dm-list-item.animate-presence--2">
 					{unreadState.shouldShowUnreadIndicator && (
 						<div

@@ -66,7 +66,7 @@ export const ProfileCardUserInfo: React.FC<ProfileCardUserInfoProps> = observer(
 				data-flx="user.profile.profile-card.profile-card-user-info.name-button.display-name-click"
 			>
 				<StyledDisplayName
-					nameStyles={nameStyles === undefined ? (isWebhook ? null : user.cosmetics.displayNameStyles) : nameStyles}
+					nameStyles={nameStyles !== undefined || isWebhook ? (nameStyles ?? null) : user.cosmetics.displayNameStyles}
 					data-flx="user.profile.profile-card.profile-card-user-info.styled-name"
 				>
 					{displayName}

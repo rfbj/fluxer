@@ -56,7 +56,7 @@ const GlobalOverlays: React.FC = observer(() => {
 			/>
 			<ContextMenu ownerDocument={document} data-flx="app.global-overlays.context-menu" />
 			<Toasts data-flx="app.global-overlays.toasts" />
-			<AgeCheckPrankGate />
+			<AgeCheckPrankGate data-flx="app.global-overlays.age-check-prank-gate" />
 			{voiceRuntimeLoaded && <LazyPiPOverlay data-flx="app.global-overlays.pi-p-overlay" />}
 			{voiceRuntimeLoaded && <LazyVoicePopoutHost data-flx="app.global-overlays.voice-popout-host" />}
 			{isMobile && quickSwitcherBottomSheetLoaded && (

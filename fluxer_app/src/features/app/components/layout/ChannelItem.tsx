@@ -51,6 +51,7 @@ import Permission from '@app/features/permissions/state/Permission';
 import * as PermissionUtils from '@app/features/permissions/utils/PermissionUtils';
 import ReadStates from '@app/features/read_state/state/ReadStates';
 import Autocomplete from '@app/features/search/state/Autocomplete';
+import {ChannelSoundboardButton} from '@app/features/soundboard/components/ChannelSoundboardButton';
 import {CategoryContextMenu} from '@app/features/ui/action_menu/CategoryContextMenu';
 import {ChannelContextMenu} from '@app/features/ui/action_menu/ChannelContextMenu';
 import {AvatarStack} from '@app/features/ui/avatars/AvatarStack';
@@ -744,6 +745,12 @@ export const ChannelItem = observer(
 									data-flx="app.channel-item.voice-channel-user-count"
 								/>
 							</div>
+						)}
+						{isVoiceSelected && channelIsVoice && (
+							<ChannelSoundboardButton
+								selected={shouldShowSelectedState}
+								data-flx="app.channel-item.channel-soundboard-button"
+							/>
 						)}
 						{showChatAffordance && (
 							<div className={styles.hoverAffordance} data-flx="app.channel-item.hover-affordance--chat">

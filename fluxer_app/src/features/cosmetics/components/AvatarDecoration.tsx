@@ -16,7 +16,7 @@ interface AvatarDecorationProps {
 
 export const AvatarDecoration = observer(function AvatarDecoration({itemId, size, animate}: AvatarDecorationProps) {
 	const item = CosmeticItems.get(itemId);
-	if (!item || item.kind !== 'avatar_decoration') return null;
+	if (item?.kind !== 'avatar_decoration') return null;
 	const src = cosmeticAssetURL(item.url, {pixels: size * 1.2, animated: animate && item.animated});
 	return (
 		<img

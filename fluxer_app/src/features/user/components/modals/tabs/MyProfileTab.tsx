@@ -8,6 +8,8 @@ import {useFormSubmit} from '@app/features/app/hooks/useFormSubmit';
 import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
 import {LimitResolver} from '@app/features/app/utils/LimitResolverAdapter';
 import {isLimitToggleEnabled} from '@app/features/app/utils/LimitUtils';
+import {S as CosmeticStrings} from '@app/features/cosmetics/CosmeticStrings';
+import {CosmeticsEditor} from '@app/features/cosmetics/components/CosmeticsEditor';
 import type {FlatEmoji} from '@app/features/emoji/types/EmojiTypes';
 import {ExpressionPickerSheet} from '@app/features/expressions/components/modals/ExpressionPickerSheet';
 import Guilds from '@app/features/guild/state/Guilds';
@@ -1117,6 +1119,19 @@ const MyProfileTabComponent = observer(function MyProfileTabComponent({
 						/>
 					)}
 				</Form>
+				{!isProfileCustomizationLocked && (
+					<SettingsSection
+						id="cosmetics"
+						title={CosmeticStrings.title}
+						linkable={false}
+						data-flx="user.my-profile-tab.my-profile-tab-component.cosmetics-section"
+					>
+						<CosmeticsEditor
+							guildId={selectedGuildId}
+							data-flx="user.my-profile-tab.my-profile-tab-component.cosmetics-editor"
+						/>
+					</SettingsSection>
+				)}
 			</SettingsTabContainer>
 			{mobileLayout.enabled && (
 				<ExpressionPickerSheet

@@ -28,9 +28,13 @@ export function NameStyleEditor({value, onChange}: NameStyleEditorProps) {
 	const knownEffect = current.effect_id < S.effects.length;
 	return (
 		<div className={styles.group} data-flx="cosmetics.name-style">
-			<p className={styles.label}>{S.nameStyle}</p>
+			<p className={styles.label} data-flx="cosmetics.name-style-editor.label">
+				{S.nameStyle}
+			</p>
 			<div className={styles.group} role="radiogroup" aria-label={S.font} data-flx="cosmetics.name-style.fonts">
-				<p className={styles.hint}>{S.font}</p>
+				<p className={styles.hint} data-flx="cosmetics.name-style-editor.hint">
+					{S.font}
+				</p>
 				<div className={styles.chips} data-flx="cosmetics.name-style.font-chips">
 					{Array.from({length: BUNDLED_FONTS + 1}, (_, fontId) => (
 						<button
@@ -50,7 +54,9 @@ export function NameStyleEditor({value, onChange}: NameStyleEditorProps) {
 				</div>
 			</div>
 			<div className={styles.group} role="radiogroup" aria-label={S.effect} data-flx="cosmetics.name-style.effects">
-				<p className={styles.hint}>{S.effect}</p>
+				<p className={styles.hint} data-flx="cosmetics.name-style-editor.hint--2">
+					{S.effect}
+				</p>
 				<div className={styles.chips} data-flx="cosmetics.name-style.effect-chips">
 					{S.effects.map((label, effectId) => (
 						<button
@@ -79,7 +85,9 @@ export function NameStyleEditor({value, onChange}: NameStyleEditorProps) {
 				</div>
 			</div>
 			<div className={styles.group} data-flx="cosmetics.name-style.colors">
-				<p className={styles.hint}>{S.colors}</p>
+				<p className={styles.hint} data-flx="cosmetics.name-style-editor.hint--3">
+					{S.colors}
+				</p>
 				<div className={styles.colorRow} data-flx="cosmetics.name-style.color-row">
 					{current.colors.map((color, index) => (
 						<div key={`${index}-${color}`} className={styles.colorItem} data-flx="cosmetics.name-style.color">

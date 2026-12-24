@@ -40,6 +40,8 @@ interface AvatarProps {
 	animateStatusCutout?: boolean;
 	/** Fork RFBJ (PRD-001 F2): hide the avatar decoration (it is also hidden below 32 px). */
 	hideDecoration?: boolean;
+	/** Fork RFBJ (PRD-001 F2): decoration to show instead of the user's (editor preview). */
+	decorationOverride?: string | null;
 	title?: never;
 }
 
@@ -66,6 +68,7 @@ const AvatarComponent = React.forwardRef<HTMLDivElement, AvatarProps>(
 			mediaSize,
 			animateStatusCutout = false,
 			hideDecoration = false,
+			decorationOverride,
 			...props
 		},
 		ref,
@@ -129,10 +132,11 @@ const AvatarComponent = React.forwardRef<HTMLDivElement, AvatarProps>(
 			userAvatar,
 			userId,
 		]);
-		const decorationId =
-			hideDecoration || size < DECORATION_MIN_SIZE
-				? null
+		const ownDecorationId =
+			decorationOverride !== undefined
+				? decorationOverride
 				: effectiveCosmetics(user.cosmetics, guildMember?.cosmetics).avatarDecorationId;
+		const decorationId = hideDecoration || size < DECORATION_MIN_SIZE ? null : ownDecorationId;
 		const statusLabel = status != null ? getStatusTypeLabel(i18n, status) : null;
 		const hasDistinctHoverAvatar = Boolean(hoverAvatarUrl && hoverAvatarUrl !== avatarUrl);
 		const [hoverRef, isHovering] = useHover();

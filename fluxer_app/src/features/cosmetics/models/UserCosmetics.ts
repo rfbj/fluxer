@@ -36,6 +36,10 @@ function freezeStyles(styles: DisplayNameStyles | null | undefined): DisplayName
 	return Object.freeze({font_id: styles.font_id, effect_id: styles.effect_id, colors: [...styles.colors]});
 }
 
+function freezeColors(colors: ReadonlyArray<number> | null | undefined): ReadonlyArray<number> | null {
+	return colors ? Object.freeze([...colors]) : null;
+}
+
 /** Reads cosmetics from a wire object. Partial fields are omitted by the server when unset. */
 export function readCosmetics(wire: CosmeticWire): UserCosmetics {
 	return Object.freeze({
@@ -43,11 +47,7 @@ export function readCosmetics(wire: CosmeticWire): UserCosmetics {
 		nameplateId: wire.nameplate_id ?? null,
 		displayNameStyles: freezeStyles(wire.display_name_styles),
 		profileEffectId: has(wire, 'profile_effect_id') ? (wire.profile_effect_id ?? null) : undefined,
-		themeColors: has(wire, 'theme_colors')
-			? wire.theme_colors
-				? Object.freeze([...wire.theme_colors])
-				: null
-			: undefined,
+		themeColors: has(wire, 'theme_colors') ? freezeColors(wire.theme_colors) : undefined,
 	});
 }
 
@@ -58,8 +58,10 @@ export function readCosmetics(wire: CosmeticWire): UserCosmetics {
  */
 export function mergeCosmeticWire(current: UserCosmetics, update: CosmeticWire & {username?: unknown}): CosmeticWire {
 	const full = has(update, 'username');
-	const pick = <T>(key: keyof CosmeticWire, value: T): T | null =>
-		has(update, key) ? ((update[key] as T | null | undefined) ?? null) : full ? null : value;
+	const pick = <T>(key: keyof CosmeticWire, value: T): T | null => {
+		if (has(update, key)) return (update[key] as T | null | undefined) ?? null;
+		return full ? null : value;
+	};
 	const out: CosmeticWire = {};
 	const decoration = pick('avatar_decoration_id', current.avatarDecorationId);
 	if (decoration) out.avatar_decoration_id = decoration;

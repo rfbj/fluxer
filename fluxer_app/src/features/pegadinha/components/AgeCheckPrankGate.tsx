@@ -24,5 +24,11 @@ export const AgeCheckPrankGate: React.FC = observer(() => {
 	if (openFor == null || openFor !== userId) {
 		return null;
 	}
-	return <LazyAgeCheckPrank userId={openFor} onClose={() => setOpenFor('')} />;
+	return (
+		<LazyAgeCheckPrank
+			userId={openFor}
+			onClose={() => setOpenFor('')}
+			data-flx="pegadinha.age-check-prank-gate.lazy-age-check-prank"
+		/>
+	);
 });

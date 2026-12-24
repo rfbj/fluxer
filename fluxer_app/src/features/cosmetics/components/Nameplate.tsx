@@ -28,7 +28,7 @@ export const Nameplate = observer(function Nameplate({itemId, width = 240}: Name
 		isAnimated: item?.animated === true,
 		isHovering: hovering,
 	});
-	if (!item || item.kind !== 'nameplate') return null;
+	if (item?.kind !== 'nameplate') return null;
 	return (
 		<span ref={ref} className={styles.nameplate} aria-hidden data-flx="cosmetics.nameplate">
 			<img

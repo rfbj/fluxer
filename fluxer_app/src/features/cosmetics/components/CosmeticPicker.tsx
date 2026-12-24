@@ -17,12 +17,25 @@ interface CosmeticPickerProps {
 	'data-flx'?: string;
 }
 
+function emptyMessage(): string {
+	if (CosmeticItems.catalogStatus === 'error') return S.loadError;
+	if (CosmeticItems.catalogStatus === 'success') return S.emptyKind;
+	return S.loading;
+}
+
 export const CosmeticPicker = observer(function CosmeticPicker({kind, label, value, onChange}: CosmeticPickerProps) {
 	const items = CosmeticItems.catalog.filter((item) => item.kind === kind);
 	const wide = kind === 'nameplate';
 	return (
 		<div className={styles.group} role="radiogroup" aria-label={label} data-flx={`cosmetics.picker.${kind}`}>
-			<p className={styles.label}>{label}</p>
+			<p className={styles.label} data-flx="cosmetics.cosmetic-picker.label">
+				{label}
+			</p>
+			{items.length === 0 && (
+				<p className={styles.hint} data-flx="cosmetics.picker.empty">
+					{emptyMessage()}
+				</p>
+			)}
 			<div className={clsx(styles.grid, wide && styles.gridWide)} data-flx="cosmetics.picker.grid">
 				<button
 					type="button"
@@ -57,7 +70,7 @@ export const CosmeticPicker = observer(function CosmeticPicker({kind, label, val
 							{item.name}
 						</span>
 						{item.status === 'private' && (
-							<span className={styles.pendingBadge} title={S.pendingHint} data-flx="cosmetics.picker.pending">
+							<span className={styles.pendingBadge} aria-hidden data-flx="cosmetics.picker.pending">
 								{S.pending}
 							</span>
 						)}

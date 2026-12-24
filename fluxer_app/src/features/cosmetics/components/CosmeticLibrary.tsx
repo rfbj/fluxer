@@ -65,7 +65,7 @@ async function validate(kind: CosmeticKind, file: File): Promise<{dataUrl: strin
 	return {dataUrl};
 }
 
-export const CosmeticUpload = observer(function CosmeticUpload() {
+export const CosmeticUpload = observer(function CosmeticUpload(_props: {'data-flx'?: string}) {
 	const [kind, setKind] = useState<CosmeticKind>('avatar_decoration');
 	const [name, setName] = useState('');
 	const [busy, setBusy] = useState(false);
@@ -94,8 +94,12 @@ export const CosmeticUpload = observer(function CosmeticUpload() {
 	};
 	return (
 		<div className={styles.group} data-flx="cosmetics.upload">
-			<p className={styles.label}>{S.upload}</p>
-			<p className={styles.hint}>{S.uploadHint}</p>
+			<p className={styles.label} data-flx="cosmetics.cosmetic-library.cosmetic-upload.label">
+				{S.upload}
+			</p>
+			<p className={styles.hint} data-flx="cosmetics.cosmetic-library.cosmetic-upload.hint">
+				{S.uploadHint}
+			</p>
 			<div className={styles.chips} role="radiogroup" aria-label={S.uploadKind} data-flx="cosmetics.upload.kinds">
 				{(Object.keys(KIND_LABEL) as Array<CosmeticKind>).map((option) => (
 					<button
@@ -140,7 +144,7 @@ export const CosmeticUpload = observer(function CosmeticUpload() {
 	);
 });
 
-export const CosmeticModeration = observer(function CosmeticModeration() {
+export const CosmeticModeration = observer(function CosmeticModeration(_props: {'data-flx'?: string}) {
 	const [error, setError] = useState<string | null>(null);
 	const [busyId, setBusyId] = useState<string | null>(null);
 	if (!Users.getCurrentUser()?.hasAdminAcl(MANAGE_ACL)) return null;
@@ -158,8 +162,14 @@ export const CosmeticModeration = observer(function CosmeticModeration() {
 	};
 	return (
 		<div className={styles.group} data-flx="cosmetics.moderation">
-			<p className={styles.label}>{S.moderation}</p>
-			{pending.length === 0 && <p className={styles.hint}>{S.moderationEmpty}</p>}
+			<p className={styles.label} data-flx="cosmetics.cosmetic-library.cosmetic-moderation.label">
+				{S.moderation}
+			</p>
+			{pending.length === 0 && (
+				<p className={styles.hint} data-flx="cosmetics.cosmetic-library.cosmetic-moderation.hint">
+					{S.moderationEmpty}
+				</p>
+			)}
 			{pending.map((item) => (
 				<div key={item.id} className={styles.moderationRow} data-flx="cosmetics.moderation.row">
 					<img

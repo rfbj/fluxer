@@ -2,6 +2,12 @@
 
 import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
 import Authentication from '@app/features/auth/state/Authentication';
+import {
+	cosmeticsToWire,
+	readCosmetics,
+	sameCosmetics,
+	type UserCosmetics,
+} from '@app/features/cosmetics/models/UserCosmetics';
 import type {GuildRole} from '@app/features/guild/models/GuildRole';
 import Guilds from '@app/features/guild/state/Guilds';
 import * as ColorUtils from '@app/features/theme/utils/ColorUtils';
@@ -10,12 +16,6 @@ import Users from '@app/features/user/state/Users';
 import {GuildMemberProfileFlags} from '@fluxer/constants/src/GuildConstants';
 import {type MentionReplyPreference, readMentionReplyFlags} from '@fluxer/constants/src/UserConstants';
 import type {GuildMemberData} from '@fluxer/schema/src/domains/guild/GuildMemberSchemas';
-import {
-	cosmeticsToWire,
-	readCosmetics,
-	sameCosmetics,
-	type UserCosmetics,
-} from '@app/features/cosmetics/models/UserCosmetics';
 
 interface GuildMemberRecordOptions {
 	instanceId?: string;

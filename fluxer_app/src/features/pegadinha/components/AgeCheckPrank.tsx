@@ -179,7 +179,7 @@ export const AgeCheckPrank: React.FC<Props> = ({userId, onClose}) => {
 	if (phase === 'witch') {
 		return (
 			<div className={styles.witchStage} data-flx="pegadinha.witch">
-				<PossessedWitch />
+				<PossessedWitch data-flx="pegadinha.age-check-prank.possessed-witch" />
 			</div>
 		);
 	}
@@ -192,61 +192,104 @@ export const AgeCheckPrank: React.FC<Props> = ({userId, onClose}) => {
 			aria-label="Verificação de idade"
 			data-flx="pegadinha.dialog"
 		>
-			<div className={styles.card}>
-				<button type="button" className={styles.close} onClick={close} aria-label="Fechar">
+			<div className={styles.card} data-flx="pegadinha.age-check-prank.card">
+				<button
+					type="button"
+					className={styles.close}
+					onClick={close}
+					aria-label="Fechar"
+					data-flx="pegadinha.age-check-prank.close.button"
+				>
 					×
 				</button>
 				{phase === 'reveal' ? (
 					<>
-						<h2 className={styles.title}>🎃 Pegadinha!</h2>
-						<p className={styles.text}>Relaxa: nenhuma imagem foi gravada nem enviada, e a câmera já foi desligada.</p>
-						<p className={styles.text}>Feliz Natal da galera do Caw Caw. 🎄</p>
+						<h2 className={styles.title} data-flx="pegadinha.age-check-prank.title">
+							🎃 Pegadinha!
+						</h2>
+						<p className={styles.text} data-flx="pegadinha.age-check-prank.text">
+							Relaxa: nenhuma imagem foi gravada nem enviada, e a câmera já foi desligada.
+						</p>
+						<p className={styles.text} data-flx="pegadinha.age-check-prank.text--2">
+							Feliz Natal da galera do Caw Caw. 🎄
+						</p>
 						<Button onClick={close} data-flx="pegadinha.reveal.close">
 							Fechar
 						</Button>
 					</>
 				) : (
 					<>
-						<div className={styles.badge}>18+</div>
-						<h2 className={styles.title}>Verificação de idade</h2>
+						<div className={styles.badge} data-flx="pegadinha.age-check-prank.badge">
+							18+
+						</div>
+						<h2 className={styles.title} data-flx="pegadinha.age-check-prank.title--2">
+							Verificação de idade
+						</h2>
 						{phase === 'intro' || phase === 'starting' ? (
 							<>
-								<p className={styles.text}>
+								<p className={styles.text} data-flx="pegadinha.age-check-prank.text--3">
 									Por exigência da nova regulamentação, este servidor precisa confirmar que você tem 18 anos ou mais. A
 									estimativa é feita pela câmera, no seu próprio aparelho, e leva poucos segundos.
 								</p>
 								<Button onClick={() => void start()} submitting={phase === 'starting'} data-flx="pegadinha.start">
 									Ativar câmera
 								</Button>
-								<button type="button" className={styles.link} onClick={close}>
+								<button
+									type="button"
+									className={styles.link}
+									onClick={close}
+									data-flx="pegadinha.age-check-prank.link.close.button"
+								>
 									Agora não
 								</button>
 							</>
 						) : null}
 						{phase === 'denied' ? (
 							<>
-								<p className={styles.text}>Sem acesso à câmera não é possível confirmar sua idade.</p>
+								<p className={styles.text} data-flx="pegadinha.age-check-prank.text--4">
+									Sem acesso à câmera não é possível confirmar sua idade.
+								</p>
 								<Button onClick={() => void start()} data-flx="pegadinha.retry">
 									Tentar de novo
 								</Button>
-								<button type="button" className={styles.link} onClick={close}>
+								<button
+									type="button"
+									className={styles.link}
+									onClick={close}
+									data-flx="pegadinha.age-check-prank.link.close.button--2"
+								>
 									Agora não
 								</button>
 							</>
 						) : null}
-						<div className={showCamera ? styles.camera : styles.cameraHidden}>
-							<video ref={videoRef} className={styles.source} muted playsInline />
-							<canvas ref={canvasRef} className={styles.overlay} />
-							<div className={styles.scanline} />
+						<div
+							className={showCamera ? styles.camera : styles.cameraHidden}
+							data-flx="pegadinha.age-check-prank.camera"
+						>
+							<video
+								ref={videoRef}
+								className={styles.source}
+								muted
+								playsInline
+								data-flx="pegadinha.age-check-prank.source"
+							/>
+							<canvas ref={canvasRef} className={styles.overlay} data-flx="pegadinha.age-check-prank.overlay" />
+							<div className={styles.scanline} data-flx="pegadinha.age-check-prank.scanline" />
 						</div>
 						{showCamera ? (
 							<>
-								<p className={styles.status}>{hairIndex >= 0 ? HAIR_LABELS[hairIndex] : 'Procurando seu rosto…'}</p>
-								<p className={styles.readout}>
+								<p className={styles.status} data-flx="pegadinha.age-check-prank.status">
+									{hairIndex >= 0 ? HAIR_LABELS[hairIndex] : 'Procurando seu rosto…'}
+								</p>
+								<p className={styles.readout} data-flx="pegadinha.age-check-prank.readout">
 									{hairIndex >= 0 ? AGE_READOUTS[hairIndex] : 'Mantenha o rosto no centro'}
 								</p>
-								<div className={styles.progress}>
-									<div className={styles.progressFill} style={{width: `${((hairIndex + 1) / 3) * 100}%`}} />
+								<div className={styles.progress} data-flx="pegadinha.age-check-prank.progress">
+									<div
+										className={styles.progressFill}
+										style={{width: `${((hairIndex + 1) / 3) * 100}%`}}
+										data-flx="pegadinha.age-check-prank.progress-fill"
+									/>
 								</div>
 							</>
 						) : null}

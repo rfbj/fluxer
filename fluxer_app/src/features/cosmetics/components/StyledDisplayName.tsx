@@ -34,11 +34,8 @@ export function displayNameStyleProps(nameStyles: DisplayNameStyles | null | und
 	});
 	if (colors.length > 0) style['--dn-stops'] = colors.length === 1 ? `${colors[0]}, ${colors[0]}` : colors.join(', ');
 	const known = Object.hasOwn(EFFECT_CLASS, nameStyles.effect_id);
-	const effect = known
-		? EFFECT_CLASS[nameStyles.effect_id]
-		: nameStyles.effect_id > 0 && colors.length >= 2
-			? styles.gradient
-			: undefined;
+	const fallback = nameStyles.effect_id > 0 && colors.length >= 2 ? styles.gradient : undefined;
+	const effect = known ? EFFECT_CLASS[nameStyles.effect_id] : fallback;
 	return {className: clsx(colors.length > 0 && styles.styled, colors.length > 0 && effect), style};
 }
 

@@ -21,7 +21,7 @@ export const ProfileEffect = observer(function ProfileEffect({itemId, width = 30
 	const item = CosmeticItems.get(itemId);
 	const hovering = useHostHover(ref, item != null);
 	const animate = useShouldAnimate({kind: 'banner', isAnimated: item?.animated === true, isHovering: hovering});
-	if (!item || item.kind !== 'profile_effect') return null;
+	if (item?.kind !== 'profile_effect') return null;
 	return (
 		<span ref={ref} className={styles.effect} aria-hidden data-flx="cosmetics.profile-effect">
 			<img

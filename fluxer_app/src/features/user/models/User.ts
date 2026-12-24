@@ -2,6 +2,13 @@
 
 import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
 import {LimitResolver} from '@app/features/app/utils/LimitResolverAdapter';
+import {
+	cosmeticsToWire,
+	mergeCosmeticWire,
+	readCosmetics,
+	sameCosmetics,
+	type UserCosmetics,
+} from '@app/features/cosmetics/models/UserCosmetics';
 import DeveloperOptions from '@app/features/devtools/state/DeveloperOptions';
 import {getPremiumGraceEndDate} from '@app/features/premium/utils/PremiumGrace';
 import {formatUserTag} from '@app/features/user/utils/UserTagUtils';
@@ -26,13 +33,6 @@ import {
 import {UserTraits} from '@fluxer/constants/src/UserTraitConstants';
 import {DEFAULT_STOCK_LIMITS} from '@fluxer/limits/src/LimitDefaults';
 import type {UserPartial, UserPrivate, User as WireUser} from '@fluxer/schema/src/domains/user/UserResponseSchemas';
-import {
-	cosmeticsToWire,
-	mergeCosmeticWire,
-	readCosmetics,
-	sameCosmetics,
-	type UserCosmetics,
-} from '@app/features/cosmetics/models/UserCosmetics';
 import * as SnowflakeUtils from '@fluxer/snowflake/src/SnowflakeUtils';
 
 interface UserRecordOptions {
