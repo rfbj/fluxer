@@ -11,8 +11,9 @@ function getDesktopDownloadArch(arch: NodeJS.Architecture): DesktopDownloadArch 
 const DESKTOP_DOWNLOAD_ARCH = getDesktopDownloadArch(process.arch);
 const PACKAGE_ORIGIN_ENV = 'FLUXER_DESKTOP_PACKAGE_ORIGIN';
 const CHANNEL_PACKAGE_ORIGINS: Record<BuildChannel, string> = {
-	stable: 'https://pkgs.fluxer.com',
-	canary: 'https://pkgs.fluxer.com',
+	// RFBJ fork: feed próprio (módulos e shell); nunca o renderer oficial, que apagaria o fork.
+	stable: 'https://discord.rfbj.com.br/pkgs',
+	canary: 'https://discord.rfbj.com.br/pkgs',
 	development: 'http://127.0.0.1:48780',
 };
 
