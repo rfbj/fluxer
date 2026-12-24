@@ -26,6 +26,13 @@ import {
 import {UserTraits} from '@fluxer/constants/src/UserTraitConstants';
 import {DEFAULT_STOCK_LIMITS} from '@fluxer/limits/src/LimitDefaults';
 import type {UserPartial, UserPrivate, User as WireUser} from '@fluxer/schema/src/domains/user/UserResponseSchemas';
+import {
+	cosmeticsToWire,
+	mergeCosmeticWire,
+	readCosmetics,
+	sameCosmetics,
+	type UserCosmetics,
+} from '@app/features/cosmetics/models/UserCosmetics';
 import * as SnowflakeUtils from '@fluxer/snowflake/src/SnowflakeUtils';
 
 interface UserRecordOptions {
@@ -147,6 +154,8 @@ export class User {
 	readonly flags: number;
 	readonly mentionFlags: MentionReplyPreference;
 	readonly avatarColor: number | null | undefined;
+	/** Fork RFBJ (PRD-001 F2): profile cosmetics. */
+	readonly cosmetics: UserCosmetics;
 	private readonly _isStaff: boolean | undefined;
 	private readonly _acls: ReadonlyArray<string> | undefined;
 	private readonly _email: string | null | undefined;
@@ -209,6 +218,7 @@ export class User {
 		this.flags = user.flags;
 		this.mentionFlags = readMentionReplyFlags(user);
 		this.avatarColor = hasKey(user, 'avatar_color') ? user.avatar_color : undefined;
+		this.cosmetics = readCosmetics(user);
 		this._isStaff = hasKey(user, 'is_staff') ? user.is_staff : undefined;
 		this._acls = hasKey(user, 'acls') ? Object.freeze([...(user.acls ?? [])]) : undefined;
 		this._email = hasKey(user, 'email') ? (user.email ?? null) : undefined;
@@ -418,6 +428,7 @@ export class User {
 				hasKey(u, 'mention_reply_flags') || hasKey(u, 'mention_flags')
 					? readMentionReplyFlags(u) || undefined
 					: this.mentionFlags || undefined,
+			...mergeCosmeticWire(this.cosmetics, u),
 		};
 		const isStaff = pickField(this._isStaff, u, 'is_staff', opts);
 		if (isStaff !== undefined) result.is_staff = isStaff;
@@ -720,6 +731,7 @@ export class User {
 			this.globalName === other.globalName &&
 			this.avatar === other.avatar &&
 			this.avatarColor === other.avatarColor &&
+			sameCosmetics(this.cosmetics, other.cosmetics) &&
 			this.bot === other.bot &&
 			this.system === other.system &&
 			this.flags === other.flags &&
@@ -788,6 +800,7 @@ export class User {
 			system: this.system,
 			flags: this.flags,
 			mention_reply_flags: this.mentionFlags || undefined,
+			...cosmeticsToWire(this.cosmetics),
 		};
 		const privateFields: Record<string, unknown> = {};
 		const setOptional = <K extends keyof UserPrivate>(key: K, value: UserPrivate[K] | undefined): void => {

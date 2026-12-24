@@ -4,6 +4,8 @@ import {getStatusTypeLabel} from '@app/features/app/constants/AppConstants';
 import {useHover} from '@app/features/app/hooks/useHover';
 import {useMergeRefs} from '@app/features/app/hooks/useMergeRefs';
 import {useShouldAnimate} from '@app/features/app/hooks/useShouldAnimate';
+import {AvatarDecoration} from '@app/features/cosmetics/components/AvatarDecoration';
+import {effectiveCosmetics} from '@app/features/cosmetics/models/UserCosmetics';
 import GuildMembers from '@app/features/member/state/GuildMembers';
 import * as ImageCacheUtils from '@app/features/messaging/utils/ImageCacheUtils';
 import {BaseAvatar} from '@app/features/ui/components/BaseAvatar';
@@ -36,8 +38,13 @@ interface AvatarProps {
 	guildId?: string | null;
 	mediaSize?: MediaProxyImageSize;
 	animateStatusCutout?: boolean;
+	/** Fork RFBJ (PRD-001 F2): hide the avatar decoration (it is also hidden below 32 px). */
+	hideDecoration?: boolean;
 	title?: never;
 }
+
+/** Fork RFBJ (PRD-001 F2): below this the decoration would be noise (mentions, replies, tiny lists). */
+const DECORATION_MIN_SIZE = 32;
 
 const AvatarComponent = React.forwardRef<HTMLDivElement, AvatarProps>(
 	(
@@ -58,6 +65,7 @@ const AvatarComponent = React.forwardRef<HTMLDivElement, AvatarProps>(
 			guildId,
 			mediaSize,
 			animateStatusCutout = false,
+			hideDecoration = false,
 			...props
 		},
 		ref,
@@ -121,6 +129,10 @@ const AvatarComponent = React.forwardRef<HTMLDivElement, AvatarProps>(
 			userAvatar,
 			userId,
 		]);
+		const decorationId =
+			hideDecoration || size < DECORATION_MIN_SIZE || customAvatarUrl !== undefined
+				? null
+				: effectiveCosmetics(user.cosmetics, guildMember?.cosmetics).avatarDecorationId;
 		const statusLabel = status != null ? getStatusTypeLabel(i18n, status) : null;
 		const hasDistinctHoverAvatar = Boolean(hoverAvatarUrl && hoverAvatarUrl !== avatarUrl);
 		const [hoverRef, isHovering] = useHover();
@@ -130,6 +142,11 @@ const AvatarComponent = React.forwardRef<HTMLDivElement, AvatarProps>(
 			isHovering: hasDistinctHoverAvatar && (isHovering || forceAnimate || forceAnimateIgnoringSettings),
 		});
 		const inlineAutoplayAllowed = animationAllowed && forceAnimateIgnoringSettings;
+		const decorationAnimates = useShouldAnimate({
+			kind: 'avatar',
+			isAnimated: decorationId != null,
+			isHovering: decorationId != null && (isHovering || forceAnimate || forceAnimateIgnoringSettings),
+		});
 		const [requestedAnimatedUrl, setRequestedAnimatedUrl] = useState<string | null>(() =>
 			hasDistinctHoverAvatar && animationAllowed ? hoverAvatarUrl : null,
 		);
@@ -192,6 +209,16 @@ const AvatarComponent = React.forwardRef<HTMLDivElement, AvatarProps>(
 				statusLabel={statusLabel}
 				disableStatusTooltip={disableStatusTooltip}
 				animateStatusCutout={animateStatusCutout}
+				decoration={
+					decorationId ? (
+						<AvatarDecoration
+							itemId={decorationId}
+							size={size}
+							animate={decorationAnimates}
+							data-flx="ui.avatar.avatar-component.decoration"
+						/>
+					) : undefined
+				}
 				data-flx="ui.avatar.avatar-component.base-avatar"
 				data-flx-user-id={userId}
 				data-flx-user-username={NicknameUtils.formatNameForStreamerMode(user.username)}

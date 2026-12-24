@@ -10,6 +10,12 @@ import Users from '@app/features/user/state/Users';
 import {GuildMemberProfileFlags} from '@fluxer/constants/src/GuildConstants';
 import {type MentionReplyPreference, readMentionReplyFlags} from '@fluxer/constants/src/UserConstants';
 import type {GuildMemberData} from '@fluxer/schema/src/domains/guild/GuildMemberSchemas';
+import {
+	cosmeticsToWire,
+	readCosmetics,
+	sameCosmetics,
+	type UserCosmetics,
+} from '@app/features/cosmetics/models/UserCosmetics';
 
 interface GuildMemberRecordOptions {
 	instanceId?: string;
@@ -25,6 +31,8 @@ export class GuildMember {
 	readonly avatar: string | null;
 	readonly banner: string | null;
 	readonly accentColor: number | null;
+	/** Fork RFBJ (PRD-001 F2): per-server cosmetics; empty fields fall back to the account's. */
+	readonly cosmetics: UserCosmetics;
 	readonly roles: ReadonlySet<string>;
 	readonly joinedAt: Date;
 	readonly mute: boolean;
@@ -50,6 +58,7 @@ export class GuildMember {
 		this.avatar = guildMember.avatar ?? null;
 		this.banner = guildMember.banner ?? null;
 		this.accentColor = guildMember.accent_color ?? null;
+		this.cosmetics = readCosmetics(guildMember);
 		this.roles = new Set(guildMember.roles);
 		this.joinedAt = new Date(guildMember.joined_at);
 		this.mute = guildMember.mute ?? false;
@@ -71,6 +80,7 @@ export class GuildMember {
 			this.avatar === (guildMember.avatar ?? null) &&
 			this.banner === (guildMember.banner ?? null) &&
 			this.accentColor === (guildMember.accent_color ?? null) &&
+			sameCosmetics(this.cosmetics, readCosmetics(guildMember)) &&
 			this.mute === (guildMember.mute ?? false) &&
 			this.deaf === (guildMember.deaf ?? false) &&
 			this.profileFlags === (guildMember.profile_flags ?? 0) &&
@@ -151,6 +161,7 @@ export class GuildMember {
 			communication_disabled_until: this.communicationDisabledUntil?.toISOString() ?? null,
 			profile_flags: this.profileFlags,
 			mention_reply_flags: this.mentionFlags,
+			...cosmeticsToWire(this.cosmetics),
 		};
 	}
 }

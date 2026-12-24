@@ -1,0 +1,13 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Fork RFBJ (PRD-001 F2): the decoration is 1.2× the avatar, centered over it (Discord ratio 288/240).
+   It comes before the status badge in the DOM, so the badge stays on top. */
+
+.decoration {
+	position: absolute;
+	top: -10%;
+	left: -10%;
+	width: 120%;
+	height: 120%;
+	pointer-events: none;
+	user-select: none;
+}

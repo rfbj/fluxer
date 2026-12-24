@@ -1,0 +1,87 @@
+/* SPDX-License-Identifier: OFL-1.1 (Permanent Marker: Apache-2.0) */
+/* Fork RFBJ (PRD-001 F2): fontes do estilo de nome, subconjunto latino, carregadas sob demanda. */
+
+@font-face {
+	font-family: 'Fluxer Name 1';
+	src: url('./Bangers-latin.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Fluxer Name 2';
+	src: url('./Pacifico-latin.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Fluxer Name 3';
+	src: url('./PressStart2P-latin.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Fluxer Name 4';
+	src: url('./CinzelDecorative-latin.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Fluxer Name 5';
+	src: url('./Creepster-latin.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Fluxer Name 6';
+	src: url('./Orbitron-latin.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Fluxer Name 7';
+	src: url('./Lobster-latin.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Fluxer Name 8';
+	src: url('./PermanentMarker-latin.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Fluxer Name 9';
+	src: url('./Comfortaa-latin.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Fluxer Name 10';
+	src: url('./Righteous-latin.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Fluxer Name 11';
+	src: url('./Silkscreen-latin.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Fluxer Name 12';
+	src: url('./Fredoka-latin.woff2') format('woff2');
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+}
