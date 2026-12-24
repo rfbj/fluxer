@@ -20,7 +20,7 @@ export const COSMETIC_MAX_UPLOADS_PER_USER = 10;
 export const COSMETIC_NAME_MIN_LENGTH = 2;
 export const COSMETIC_NAME_MAX_LENGTH = 32;
 export const COSMETIC_CATEGORY_MAX_LENGTH = 32;
-export const COSMETIC_ALLOWED_CONTENT_TYPES = ['image/png', 'image/apng', 'image/webp', 'image/gif'] as const;
+export const COSMETIC_ALLOWED_CONTENT_TYPES = ['image/png', 'image/webp', 'image/gif'] as const;
 
 /** Display name fonts, numbered as Discord does so imported profiles keep their meaning; 0 is the app font. */
 export const DISPLAY_NAME_FONT_COUNT = 16;

@@ -60,7 +60,7 @@ export function ProfileImportAdminController(app: HonoApp) {
 				throw error;
 			}
 			const slots = Object.fromEntries(
-				created.map((row) => [SLOT_BY_KIND[row.kind as keyof typeof SLOT_BY_KIND], row.item_id.toString()]),
+				created.map((row) => [SLOT_BY_KIND[row.kind as keyof typeof SLOT_BY_KIND], row.item_id]),
 			);
 			let updated: typeof user;
 			try {

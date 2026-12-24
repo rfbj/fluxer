@@ -137,7 +137,7 @@ export class CosmeticService {
 		});
 		if (!ALLOWED_FORMATS.has(metadata.format)) {
 			throw InputValidationError.fromCode('image', ValidationErrorCodes.INVALID_IMAGE_FORMAT, {
-				supportedExtensions: 'png, apng, webp, gif',
+				supportedExtensions: 'png, webp, gif',
 			});
 		}
 		const expected = COSMETIC_DIMENSIONS[kind];

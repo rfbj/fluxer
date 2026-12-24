@@ -102,7 +102,7 @@ export const CosmeticItemCreateRequest = z.strictObject({
 	name: CosmeticNameType,
 	category: CosmeticCategoryType.nullish(),
 	image: createBase64StringType(1, COSMETIC_BASE64_MAX_CHARS).describe(
-		'Base64-encoded PNG, APNG, WebP or GIF with the exact size of its kind',
+		'Base64-encoded PNG, WebP or GIF (animated WebP or GIF for motion) with the exact size of its kind',
 	),
 });
 export type CosmeticItemCreateRequest = z.infer<typeof CosmeticItemCreateRequest>;
