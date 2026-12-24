@@ -1049,6 +1049,8 @@ export default () => {
 				'import.meta.env.MODE': JSON.stringify(mode),
 				'import.meta.env.BUILD_VERSION': JSON.stringify(buildInfo.version),
 				'import.meta.env.BUILD_CHANNEL': JSON.stringify(buildInfo.channel),
+				// fork RFBJ: instância inicial do app desktop quando o shell não informa uma (RAF-267)
+				'import.meta.env.FLUXER_DESKTOP_DEFAULT_INSTANCE': JSON.stringify(envString('FLUXER_DESKTOP_DEFAULT_INSTANCE', '')),
 			}),
 			{
 				apply(compiler) {
