@@ -5,6 +5,7 @@ import {CustomStatusDisplay} from '@app/features/app/components/shared/custom_st
 import {useHover} from '@app/features/app/hooks/useHover';
 import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
 import Authentication from '@app/features/auth/state/Authentication';
+import {effectiveCosmetics} from '@app/features/cosmetics/models/UserCosmetics';
 import DeveloperOptions from '@app/features/devtools/state/DeveloperOptions';
 import {OPEN_DM_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
 import type {GuildMember} from '@app/features/member/models/GuildMember';
@@ -308,6 +309,12 @@ export const UserProfilePopout: React.FC<UserProfilePopoutProps> = observer(
 					displayName={displayName}
 					displayNameClassName={styles.profileDisplayName}
 					user={user}
+					nameStyles={
+						isWebhook
+							? null
+							: effectiveCosmetics(user.cosmetics, (providedGuildMember ?? storedGuildMember)?.cosmetics)
+									.displayNameStyles
+					}
 					pronouns={profileData?.pronouns}
 					showUsername={!isWebhook}
 					isClickable={!isWebhook}
@@ -420,6 +427,7 @@ export const UserProfilePopout: React.FC<UserProfilePopoutProps> = observer(
 						hoverRef={hoverRef}
 						className={cardClassName}
 						style={PROFILE_POPOUT_GEOMETRY_STYLE}
+						cosmetics={isWebhook ? null : profile?.getEffectiveCosmetics()}
 						data-flx="user.user-profile-popout.profile-card-layout"
 					>
 						{profileBanner}

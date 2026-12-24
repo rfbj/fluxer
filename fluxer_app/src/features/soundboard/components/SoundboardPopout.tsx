@@ -132,9 +132,17 @@ export const SoundboardPopout = observer(function SoundboardPopout() {
 						onValueChange={Soundboard.setVolume}
 						asValueChanges={Soundboard.setVolume}
 						onValueRender={(value) => `${Math.round(value)}%`}
+						data-flx="soundboard.soundboard-popout.slider"
 					/>
 				</div>
-				<Switch value={Soundboard.muted} onChange={Soundboard.setMuted} ariaLabel={S.mute} label={S.mute} compact />
+				<Switch
+					value={Soundboard.muted}
+					onChange={Soundboard.setMuted}
+					ariaLabel={S.mute}
+					label={S.mute}
+					compact
+					data-flx="soundboard.soundboard-popout.switch.set-muted"
+				/>
 			</div>
 			<Input
 				type="text"
@@ -150,20 +158,44 @@ export const SoundboardPopout = observer(function SoundboardPopout() {
 				</p>
 			) : null}
 			<div className={styles.scroll} data-flx="soundboard.popout.scroll">
-				{!guildId ? <p className={styles.message}>{S.notInVoice}</p> : null}
-				{guildId && status === 'pending' && sounds.length === 0 ? <p className={styles.message}>{S.loading}</p> : null}
-				{guildId && status === 'error' ? <p className={styles.message}>{S.loadError}</p> : null}
-				{guildId && status === 'success' && sounds.length === 0 ? <p className={styles.message}>{S.empty}</p> : null}
-				{guildId && sounds.length > 0 && filtered.length === 0 ? <p className={styles.message}>{S.noResults}</p> : null}
+				{!guildId ? (
+					<p className={styles.message} data-flx="soundboard.soundboard-popout.message">
+						{S.notInVoice}
+					</p>
+				) : null}
+				{guildId && status === 'pending' && sounds.length === 0 ? (
+					<p className={styles.message} data-flx="soundboard.soundboard-popout.message--2">
+						{S.loading}
+					</p>
+				) : null}
+				{guildId && status === 'error' ? (
+					<p className={styles.message} data-flx="soundboard.soundboard-popout.message--3">
+						{S.loadError}
+					</p>
+				) : null}
+				{guildId && status === 'success' && sounds.length === 0 ? (
+					<p className={styles.message} data-flx="soundboard.soundboard-popout.message--4">
+						{S.empty}
+					</p>
+				) : null}
+				{guildId && sounds.length > 0 && filtered.length === 0 ? (
+					<p className={styles.message} data-flx="soundboard.soundboard-popout.message--5">
+						{S.noResults}
+					</p>
+				) : null}
 				{favorites.length > 0 ? (
 					<section data-flx="soundboard.popout.favorites">
-						<h3 className={styles.sectionTitle}>{S.favorites}</h3>
+						<h3 className={styles.sectionTitle} data-flx="soundboard.soundboard-popout.section-title">
+							{S.favorites}
+						</h3>
 						{renderGrid(favorites, 'favorites')}
 					</section>
 				) : null}
 				{filtered.length > 0 ? (
 					<section data-flx="soundboard.popout.server">
-						<h3 className={styles.sectionTitle}>{S.serverSounds}</h3>
+						<h3 className={styles.sectionTitle} data-flx="soundboard.soundboard-popout.section-title--2">
+							{S.serverSounds}
+						</h3>
 						{renderGrid(filtered, 'server')}
 					</section>
 				) : null}

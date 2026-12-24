@@ -1,0 +1,17 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Fork RFBJ (PRD-001 F2): profile effect over the whole card (450×880 asset, top aligned). */
+
+.effect {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	overflow: hidden;
+	border-radius: inherit;
+	pointer-events: none;
+}
+
+.image {
+	width: 100%;
+	height: auto;
+	user-select: none;
+}

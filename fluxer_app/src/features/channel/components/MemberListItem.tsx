@@ -6,6 +6,9 @@ import {UserTag} from '@app/features/channel/components/ChannelUserTag';
 import {CompactMemberCustomStatus} from '@app/features/channel/components/CompactMemberCustomStatus';
 import styles from '@app/features/channel/components/MemberListItem.module.css';
 import {PreloadableUserPopout} from '@app/features/channel/components/PreloadableUserPopout';
+import {Nameplate, nameplateHostClassName} from '@app/features/cosmetics/components/Nameplate';
+import {StyledDisplayName} from '@app/features/cosmetics/components/StyledDisplayName';
+import {effectiveCosmetics} from '@app/features/cosmetics/models/UserCosmetics';
 import Guilds from '@app/features/guild/state/Guilds';
 import {useMemberListCustomStatus} from '@app/features/member/hooks/useMemberListCustomStatus';
 import {useMemberListMobile} from '@app/features/member/hooks/useMemberListMobile';
@@ -180,6 +183,7 @@ export const MemberListItem: React.FC<MemberListItemProps> = observer((props) =>
 			size: appZoomPx(MEMBER_AVATAR_SIZE),
 		});
 	}, [guildId, guildMember, user]);
+	const cosmetics = effectiveCosmetics(user.cosmetics, guildMember?.cosmetics);
 	const nameContent = (
 		<span
 			ref={nameRef}
@@ -187,7 +191,9 @@ export const MemberListItem: React.FC<MemberListItemProps> = observer((props) =>
 			style={nameStyle}
 			data-flx="channel.member-list-item.name"
 		>
-			{nickname}
+			<StyledDisplayName nameStyles={cosmetics.displayNameStyles} data-flx="channel.member-list-item.styled-name">
+				{nickname}
+			</StyledDisplayName>
 		</span>
 	);
 	const content = (
@@ -199,6 +205,7 @@ export const MemberListItem: React.FC<MemberListItemProps> = observer((props) =>
 				type="button"
 				className={clsx(
 					styles.button,
+					cosmetics.nameplateId && nameplateHostClassName,
 					!isCurrentUser && isOfflineStatus(status) && !contextMenuOpen && styles.buttonOffline,
 					contextMenuOpen && styles.buttonContextMenuOpen,
 				)}
@@ -206,6 +213,9 @@ export const MemberListItem: React.FC<MemberListItemProps> = observer((props) =>
 				data-member-list-focus-item="true"
 				data-flx="channel.member-list-item.button.context-menu"
 			>
+				{cosmetics.nameplateId && (
+					<Nameplate itemId={cosmetics.nameplateId} data-flx="channel.member-list-item.nameplate" />
+				)}
 				<div className={styles.grid} data-flx="channel.member-list-item.grid">
 					<span className={styles.content} data-flx="channel.member-list-item.content">
 						<div className={styles.avatarContainer} data-flx="channel.member-list-item.avatar-container">

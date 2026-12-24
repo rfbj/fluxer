@@ -109,6 +109,8 @@ interface BaseAvatarProps {
 	customStatusBadgeScale?: number;
 	customStatusBadgeMaxSizeRatio?: number;
 	customStatusBadgeCutoutPaddingScale?: number;
+	/** Fork RFBJ (PRD-001 F2): avatar decoration, drawn over the image and under the status. */
+	decoration?: React.ReactNode;
 	title?: never;
 	[themeAttr: `data-flx-${string}`]: string | undefined;
 }
@@ -140,6 +142,7 @@ export const BaseAvatar = React.forwardRef<HTMLDivElement, BaseAvatarProps>(
 			customStatusBadgeScale = DEFAULT_CUSTOM_STATUS_BADGE_SCALE,
 			customStatusBadgeMaxSizeRatio,
 			customStatusBadgeCutoutPaddingScale = DEFAULT_CUSTOM_STATUS_BADGE_CUTOUT_PADDING_SCALE,
+			decoration,
 			...props
 		},
 		ref,
@@ -425,6 +428,7 @@ export const BaseAvatar = React.forwardRef<HTMLDivElement, BaseAvatarProps>(
 						data-flx="ui.base-avatar.hover-overlay"
 					/>
 				</svg>
+				{decoration}
 				{statusBadge &&
 					(isTyping || disableStatusTooltip ? (
 						statusBadge

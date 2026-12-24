@@ -4,6 +4,8 @@ import {useContextMenuHoverState} from '@app/features/app/hooks/useContextMenuHo
 import {CrosspostCommunityPopout} from '@app/features/channel/components/CrosspostCommunityPopout';
 import {useMaybeMessageViewContext} from '@app/features/channel/components/MessageViewContext';
 import {PreloadableUserPopout} from '@app/features/channel/components/PreloadableUserPopout';
+import {StyledDisplayName} from '@app/features/cosmetics/components/StyledDisplayName';
+import {effectiveCosmetics} from '@app/features/cosmetics/models/UserCosmetics';
 import type {Guild} from '@app/features/guild/models/Guild';
 import {isKeyboardActivationKey} from '@app/features/input/utils/KeyboardUtils';
 import type {GuildMember} from '@app/features/member/models/GuildMember';
@@ -64,7 +66,12 @@ export const MessageUsername = observer(
 					onKeyDown={handleKeyDown}
 					data-flx="channel.message-username.context-menu-underline.key-down"
 				>
-					{displayName}
+					<StyledDisplayName
+						nameStyles={previewName ? null : effectiveCosmetics(user.cosmetics, member?.cosmetics).displayNameStyles}
+						data-flx="channel.message-username.styled-name"
+					>
+						{displayName}
+					</StyledDisplayName>
 				</span>
 			</FocusRing>
 		);

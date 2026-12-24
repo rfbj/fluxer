@@ -87,7 +87,9 @@ const SoundEditor: React.FC<{
 	return (
 		<div className={styles.editor} data-flx="soundboard.tab.editor">
 			<div data-flx="soundboard.tab.editor.emoji">
-				<span className={styles.fieldLabel}>{S.emoji}</span>
+				<span className={styles.fieldLabel} data-flx="soundboard.guild-soundboard-tab.sound-editor.field-label">
+					{S.emoji}
+				</span>
 				<Input
 					type="text"
 					value={draft.emoji}
@@ -98,7 +100,9 @@ const SoundEditor: React.FC<{
 				/>
 			</div>
 			<div data-flx="soundboard.tab.editor.name">
-				<span className={styles.fieldLabel}>{S.name}</span>
+				<span className={styles.fieldLabel} data-flx="soundboard.guild-soundboard-tab.sound-editor.field-label--2">
+					{S.name}
+				</span>
 				<Input
 					type="text"
 					value={draft.name}
@@ -109,7 +113,9 @@ const SoundEditor: React.FC<{
 				/>
 			</div>
 			<div className={styles.editorFull} data-flx="soundboard.tab.editor.volume">
-				<span className={styles.fieldLabel}>{S.soundVolume}</span>
+				<span className={styles.fieldLabel} data-flx="soundboard.guild-soundboard-tab.sound-editor.field-label--3">
+					{S.soundVolume}
+				</span>
 				<Slider
 					defaultValue={draft.volume}
 					factoryDefaultValue={100}
@@ -121,6 +127,7 @@ const SoundEditor: React.FC<{
 					onValueChange={(volume) => setDraft((current) => ({...current, volume}))}
 					asValueChanges={(volume) => setDraft((current) => ({...current, volume}))}
 					onValueRender={(value) => `${Math.round(value)}%`}
+					data-flx="soundboard.guild-soundboard-tab.sound-editor.slider"
 				/>
 			</div>
 			{error ? (
@@ -235,14 +242,15 @@ const GuildSoundboardTab: React.FC<{guildId: string}> = observer(function GuildS
 					initial={{name: defaultName(pendingFile.name), emoji: '', volume: 100}}
 					onSave={createSound}
 					onCancel={() => setPendingFile(null)}
+					data-flx="soundboard.guild-soundboard-tab.sound-editor"
 				/>
 			) : null}
 			<div className={styles.table} data-flx="soundboard.tab.table">
 				<div className={styles.headRow} data-flx="soundboard.tab.head">
-					<span>{S.emoji}</span>
-					<span>{S.name}</span>
-					<span>{S.uploadedBy}</span>
-					<span />
+					<span data-flx="soundboard.guild-soundboard-tab.span">{S.emoji}</span>
+					<span data-flx="soundboard.guild-soundboard-tab.span--2">{S.name}</span>
+					<span data-flx="soundboard.guild-soundboard-tab.span--3">{S.uploadedBy}</span>
+					<span data-flx="soundboard.guild-soundboard-tab.span--4" />
 				</div>
 				{sounds.map((sound) =>
 					editingId === sound.sound_id ? (
@@ -255,13 +263,20 @@ const GuildSoundboardTab: React.FC<{guildId: string}> = observer(function GuildS
 							}}
 							onSave={(draft) => updateSound(sound, draft)}
 							onCancel={() => setEditingId(null)}
+							data-flx="soundboard.guild-soundboard-tab.sound-editor--2"
 						/>
 					) : (
 						<div key={sound.sound_id} className={styles.row} data-flx="soundboard.tab.row">
-							<span className={styles.emoji}>{sound.emoji_name ?? ''}</span>
-							<span className={styles.name}>{sound.name}</span>
-							<span className={styles.uploader}>{Users.getUser(sound.user_id)?.displayName ?? '—'}</span>
-							<span className={styles.actions}>
+							<span className={styles.emoji} data-flx="soundboard.guild-soundboard-tab.emoji">
+								{sound.emoji_name ?? ''}
+							</span>
+							<span className={styles.name} data-flx="soundboard.guild-soundboard-tab.name">
+								{sound.name}
+							</span>
+							<span className={styles.uploader} data-flx="soundboard.guild-soundboard-tab.uploader">
+								{Users.getUser(sound.user_id)?.displayName ?? '—'}
+							</span>
+							<span className={styles.actions} data-flx="soundboard.guild-soundboard-tab.actions">
 								<Button variant="secondary" small onClick={() => preview(sound)} data-flx="soundboard.tab.row.preview">
 									{S.preview}
 								</Button>

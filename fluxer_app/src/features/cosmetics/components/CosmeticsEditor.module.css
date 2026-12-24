@@ -1,0 +1,219 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Fork RFBJ (PRD-001 F2): cosmetics editor in Settings → Profile. */
+
+.layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 18.75rem;
+	gap: 1.5rem;
+	align-items: start;
+}
+
+@media (max-width: 900px) {
+	.layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.column {
+	display: flex;
+	min-width: 0;
+	flex-direction: column;
+	gap: 1.25rem;
+}
+
+.group {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.label {
+	margin: 0;
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	color: var(--text-primary-muted);
+}
+
+.hint {
+	margin: 0;
+	font-size: 0.8125rem;
+	color: var(--text-primary-muted);
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
+	gap: 0.5rem;
+}
+
+.gridWide {
+	grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+}
+
+.option {
+	position: relative;
+	display: flex;
+	min-height: 4.5rem;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.25rem;
+	padding: 0.375rem;
+	border: 2px solid var(--background-modifier-accent);
+	border-radius: 0.5rem;
+	background: var(--background-secondary);
+	color: var(--text-primary);
+	font-size: 0.75rem;
+	cursor: pointer;
+}
+
+.option:hover {
+	border-color: var(--text-primary-muted);
+}
+
+.optionSelected {
+	border-color: var(--brand-primary);
+}
+
+.optionImage {
+	max-width: 100%;
+	max-height: 3.5rem;
+	object-fit: contain;
+	pointer-events: none;
+}
+
+.optionName {
+	max-width: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.pendingBadge {
+	position: absolute;
+	top: 0.25rem;
+	inset-inline-end: 0.25rem;
+	padding: 0 0.25rem;
+	border-radius: 0.25rem;
+	background: var(--status-warning);
+	color: var(--text-on-brand-primary);
+	font-size: 0.75rem;
+	font-weight: 700;
+}
+
+.chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.375rem;
+}
+
+.chip {
+	min-height: 2.5rem;
+	min-width: 2.5rem;
+	padding: 0 0.75rem;
+	border: 2px solid var(--background-modifier-accent);
+	border-radius: 0.5rem;
+	background: var(--background-secondary);
+	color: var(--text-primary);
+	font-size: 0.9375rem;
+	cursor: pointer;
+}
+
+.chipSelected {
+	border-color: var(--brand-primary);
+}
+
+.colorRow {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.colorItem {
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.error {
+	margin: 0;
+	font-size: 0.8125rem;
+	color: var(--accent-danger);
+}
+
+.status {
+	margin: 0;
+	font-size: 0.8125rem;
+	color: var(--text-primary-muted);
+}
+
+.preview {
+	position: sticky;
+	top: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+
+.previewCard {
+	position: relative;
+	display: flex;
+	min-height: 12rem;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.75rem;
+	padding: 1.5rem 1rem 1rem;
+	overflow: hidden;
+	border-radius: 0.5rem;
+	background-color: var(--background-primary);
+}
+
+.previewName {
+	font-size: 1.25rem;
+	font-weight: 700;
+	color: var(--text-primary);
+}
+
+.previewRow {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	min-height: 2.75rem;
+	padding: 0.25rem 0.5rem;
+	border-radius: 0.25rem;
+	background: var(--background-secondary);
+	color: var(--text-primary);
+	font-weight: 500;
+}
+
+.moderationRow {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.5rem 0;
+	border-bottom: 1px solid var(--background-modifier-accent);
+}
+
+.moderationImage {
+	width: 4.5rem;
+	height: 3rem;
+	object-fit: contain;
+}
+
+.moderationName {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: var(--text-primary);
+}

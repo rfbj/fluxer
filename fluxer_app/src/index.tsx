@@ -7,6 +7,7 @@ import '@fluxer/fonts/css/variables.css';
 import '@fluxer/fonts/css/locale-fallbacks.css';
 import '@app/app/font-fallback.css';
 import '@app/app/fonts/fallback/fallback-faces.css';
+import '@app/app/fonts/display_name/display-name-faces.css';
 import '@app/app/globals.css';
 import '@app/features/ui/focus_ring/FocusRingReset.css';
 import '@app/features/theme/styles/generated/color-system.css';

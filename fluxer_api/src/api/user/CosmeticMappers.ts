@@ -7,9 +7,9 @@ import type {ProfileCosmetics} from '@app/api/database/types/CosmeticTypes';
 import type {DisplayNameStyles} from '@fluxer/schema/src/domains/user/CosmeticSchemas';
 
 export interface PartialCosmeticWire {
-	avatar_decoration_id?: string;
-	nameplate_id?: string;
-	display_name_styles?: DisplayNameStyles;
+	avatar_decoration_id?: string | null;
+	nameplate_id?: string | null;
+	display_name_styles?: DisplayNameStyles | null;
 }
 
 export interface ProfileCosmeticWire {

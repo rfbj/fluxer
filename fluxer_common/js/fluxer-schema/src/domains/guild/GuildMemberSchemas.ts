@@ -64,9 +64,11 @@ export interface GuildMemberData {
 	readonly avatar?: string | null;
 	readonly banner?: string | null;
 	readonly accent_color?: number | null;
-	readonly avatar_decoration_id?: string;
-	readonly nameplate_id?: string;
-	readonly display_name_styles?: DisplayNameStyles;
+	readonly avatar_decoration_id?: string | null;
+	readonly nameplate_id?: string | null;
+	readonly display_name_styles?: DisplayNameStyles | null;
+	readonly profile_effect_id?: string | null;
+	readonly theme_colors?: Array<number> | null;
 	readonly roles: ReadonlyArray<string>;
 	readonly joined_at: string;
 	readonly mute?: boolean;

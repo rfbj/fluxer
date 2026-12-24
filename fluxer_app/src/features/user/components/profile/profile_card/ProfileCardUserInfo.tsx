@@ -1,12 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import {UserTag} from '@app/features/channel/components/ChannelUserTag';
+import {StyledDisplayName} from '@app/features/cosmetics/components/StyledDisplayName';
 import FocusRing from '@app/features/ui/focus_ring/FocusRing';
 import {useTextOverflow} from '@app/features/ui/hooks/useTextOverflow';
 import {Tooltip} from '@app/features/ui/tooltip/Tooltip';
 import styles from '@app/features/user/components/profile/profile_card/ProfileCardUserInfo.module.css';
 import type {User} from '@app/features/user/models/User';
 import * as NicknameUtils from '@app/features/user/utils/NicknameUtils';
+import type {DisplayNameStyles} from '@fluxer/schema/src/domains/user/CosmeticSchemas';
 import {Trans} from '@lingui/react/macro';
 import {clsx} from 'clsx';
 import {observer} from 'mobx-react-lite';
@@ -27,6 +29,8 @@ interface ProfileCardUserInfoProps {
 	onUsernameClick?: () => void;
 	actions?: React.ReactNode;
 	usernameActions?: React.ReactNode;
+	/** Fork RFBJ (PRD-001 F2): name styles to show; defaults to the account's. */
+	nameStyles?: DisplayNameStyles | null;
 }
 
 export const ProfileCardUserInfo: React.FC<ProfileCardUserInfoProps> = observer(
@@ -42,6 +46,7 @@ export const ProfileCardUserInfo: React.FC<ProfileCardUserInfoProps> = observer(
 		onUsernameClick,
 		actions,
 		usernameActions,
+		nameStyles,
 	}) => {
 		const displayNameRef = useRef<HTMLButtonElement>(null);
 		const isDisplayNameOverflowing = useTextOverflow(displayNameRef, {
@@ -60,7 +65,12 @@ export const ProfileCardUserInfo: React.FC<ProfileCardUserInfoProps> = observer(
 				style={displayNameStyle}
 				data-flx="user.profile.profile-card.profile-card-user-info.name-button.display-name-click"
 			>
-				{displayName}
+				<StyledDisplayName
+					nameStyles={nameStyles !== undefined || isWebhook ? (nameStyles ?? null) : user.cosmetics.displayNameStyles}
+					data-flx="user.profile.profile-card.profile-card-user-info.styled-name"
+				>
+					{displayName}
+				</StyledDisplayName>
 			</button>
 		);
 		const displayNameContent = isDisplayNameOverflowing ? (

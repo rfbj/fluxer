@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import {effectiveCosmetics, readCosmetics, type UserCosmetics} from '@app/features/cosmetics/models/UserCosmetics';
 import type {Guild} from '@app/features/guild/models/Guild';
 import Guilds from '@app/features/guild/state/Guilds';
 import {GuildMember} from '@app/features/member/models/GuildMember';
@@ -117,6 +118,12 @@ export class Profile {
 			pronouns: this.guildMemberProfile.pronouns ?? this.userProfile.pronouns,
 			accent_color: this.guildMemberProfile.accent_color ?? this.userProfile.accent_color,
 		};
+	}
+
+	/** Fork RFBJ (PRD-001 F2): cosmetics of the profile, the server's over the account's. */
+	getEffectiveCosmetics(): UserCosmetics {
+		const account = readCosmetics(this.userProfile);
+		return this.guildMemberProfile ? effectiveCosmetics(account, readCosmetics(this.guildMemberProfile)) : account;
 	}
 
 	toJSON(): ProfileWire {

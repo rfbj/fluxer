@@ -60,9 +60,9 @@ export const ProfileCosmeticsUpdateFields = {
 
 /** Fields carried by partial users (messages, member list). Omitted when unset. */
 export const PartialUserCosmeticFields = {
-	avatar_decoration_id: SnowflakeStringType.optional().describe('Catalog item used as avatar decoration'),
-	nameplate_id: SnowflakeStringType.optional().describe('Catalog item used as nameplate'),
-	display_name_styles: DisplayNameStylesSchema.optional().describe('Font, effect and colors of the display name'),
+	avatar_decoration_id: SnowflakeStringType.nullish().describe('Catalog item used as avatar decoration'),
+	nameplate_id: SnowflakeStringType.nullish().describe('Catalog item used as nameplate'),
+	display_name_styles: DisplayNameStylesSchema.nullish().describe('Font, effect and colors of the display name'),
 };
 
 /** Fields carried by profiles (profile card and modal). Omitted when unset. */
