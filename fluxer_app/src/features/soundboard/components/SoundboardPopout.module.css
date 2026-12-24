@@ -61,9 +61,16 @@
 	gap: 0.5rem;
 }
 
+.cell {
+	position: relative;
+	min-width: 0;
+}
+
 .sound {
 	position: relative;
 	display: flex;
+	width: 100%;
+	min-width: 0;
 	align-items: center;
 	gap: 0.5rem;
 	min-height: 2.75rem;
@@ -102,6 +109,8 @@
 }
 
 .name {
+	flex: 1 1 auto;
+	min-width: 0;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;

@@ -74,7 +74,7 @@ export const SoundboardPopout = observer(function SoundboardPopout() {
 			{list.map((sound) => {
 				const favorite = Soundboard.isFavorite(sound.sound_id);
 				return (
-					<div key={sound.sound_id} style={{position: 'relative'}} data-flx="soundboard.popout.sound-cell">
+					<div key={sound.sound_id} className={styles.cell} data-flx="soundboard.popout.sound-cell">
 						<button
 							type="button"
 							className={clsx(styles.sound, playingId === sound.sound_id && styles.soundPlaying)}
