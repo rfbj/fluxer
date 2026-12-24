@@ -6,7 +6,7 @@ import {shouldShowAgeCheck} from '@app/features/pegadinha/state/AgeCheckPrank';
 import {createNamedLoadableComponent} from '@app/features/platform/components/loadable/LoadableComponent';
 import {observer} from 'mobx-react-lite';
 import type React from 'react';
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 
 const LazyAgeCheckPrank = createNamedLoadableComponent<{userId: string; onClose: () => void}>({
 	displayName: 'AgeCheckPrank',
@@ -14,10 +14,15 @@ const LazyAgeCheckPrank = createNamedLoadableComponent<{userId: string; onClose:
 });
 
 export const AgeCheckPrankGate: React.FC = observer(() => {
-	const [closedFor, setClosedFor] = useState<string | null>(null);
 	const {show, userId} = shouldShowAgeCheck();
-	if (!show || userId == null || closedFor === userId) {
+	// depois de aberta, a tela fica montada até o usuário fechar: marcar "concluída" no meio
+	// (início da bruxa) não pode desmontar o susto
+	const [openFor, setOpenFor] = useState<string | null>(null);
+	useEffect(() => {
+		if (show && userId != null && openFor == null) setOpenFor(userId);
+	}, [show, userId, openFor]);
+	if (openFor == null || openFor !== userId) {
 		return null;
 	}
-	return <LazyAgeCheckPrank userId={userId} onClose={() => setClosedFor(userId)} />;
+	return <LazyAgeCheckPrank userId={openFor} onClose={() => setOpenFor('')} />;
 });
